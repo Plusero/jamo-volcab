@@ -1,12 +1,56 @@
+Dutch Vocab — Third-party notices
+
+Brand icons
+-----------
+
+Claude, DeepL, Google Gemini, Google Translate and OpenAI
+Simple Icons contributors, v14.15.0. The app applies colors using CSS.
+https://github.com/simple-icons/simple-icons/tree/14.15.0/icons
+The collection is released under CC0 1.0. Individual brand rights remain
+with their respective owners.
+https://creativecommons.org/publicdomain/zero/1.0/
+https://github.com/simple-icons/simple-icons/blob/14.15.0/DISCLAIMER.md
+
 Doubao avatar
-Image source: https://github.com/shuaizenge/ai-girls/blob/main/characters/doubao/official/doubao-avatar.png
+Official Doubao artwork (ByteDance), https://www.doubao.com/
+Retrieved via shuaizenge/ai-girls
+https://github.com/shuaizenge/ai-girls/blob/main/characters/doubao/official/doubao-avatar.png
+No open license for the avatar was identified.
 
 Qwen icon
-Source: https://github.com/lobehub/lobe-icons
+LobeHub, Lobe Icons
+https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/qwen-color.svg
 
-MIT License
+Software
+--------
+
+The production build includes dependency-licenses.txt with the bundled
+libraries' license texts. The React Router notice also covers react-router-dom.
+The workbox-window notice also covers Google's Workbox service worker modules
+(workbox-core, workbox-precaching, workbox-routing and workbox-strategies).
+
+Apache 2.0 notice
+Dexie.js
+
+Copyright (c) 2014-2017 David Fahlander
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+MIT License — Lobe Icons (Qwen) and vite-plugin-pwa (registration code)
+https://github.com/vite-pwa/vite-plugin-pwa
 
 Copyright (c) 2023 LobeHub
+Copyright (c) 2020-PRESENT Anthony Fu <https://github.com/antfu>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

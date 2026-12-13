@@ -19,11 +19,15 @@
   - 17743 行
 - 下载页：https://cental.uclouvain.be/cefrlex/nt2lex/download/
 - 获取日期：2026-11-07
-- 许可证全文：https://creativecommons.org/licenses/by-nc-sa/4.0/
+- [CC BY-NC-SA 4.0 许可摘要](https://creativecommons.org/licenses/by-nc-sa/4.0/) · [许可全文](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en)
 
 ### 引用
 
-Tack, A., François, T., Desmet, P. & Fairon, C. (2018). NT2Lex: A CEFR-Graded Lexical Resource for Dutch as a Foreign Language Linked to Open Dutch WordNet. In Proceedings of the Thirteenth Workshop on Innovative Use of NLP for Building Educational Applications (pp. 137-146).
+两版 [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/) 共用以下引用。
+
+Anaïs Tack, Thomas François, Piet Desmet & Cédrick Fairon (2018). [NT2Lex: A CEFR-Graded Lexical Resource for Dutch as a Foreign Language Linked to Open Dutch WordNet](https://doi.org/10.18653/v1/W18-0514). *Proceedings of the Thirteenth Workshop on Innovative Use of NLP for Building Educational Applications*, 137–146. Association for Computational Linguistics.
+
+扩展版中的词义链接来自 Marten Postma、Emiel van Miltenburg、Roxane Segers、Anneleen Schoen 和 Piek Vossen 的 [Open Dutch WordNet（2016）](https://aclanthology.org/2016.gwc-1.43/)。本项目仅将扩展版列为多义词核对资源。参考清单、词频排名和 CEFR 证据均由基础版生成。
 
 ## 参考集规则（`reference-set-b1-v1`）
 
@@ -77,7 +81,8 @@ CEFR 没有官方穷尽的荷兰语 B1 词表。本项目承诺的是：完整�
 
 ## 许可边界
 
-- 代码许可证与数据许可证是两回事。仓库代码的许可证不会改变 NT2Lex 数据的许可证；从 NT2Lex 衍生的参考集（`reference-set-b1-v1.json`）、词频排名、CEFR 证据清单和覆盖账本继承 CC BY-NC-SA 4.0（署名、非商业、相同方式共享），发布时必须署名上面的引用并注明已做修改。
-- 词义、中文释义、例句由本项目自行撰写，不来自 NT2Lex；其版权和许可证单独声明。
+- NT2Lex 原始数据与本项目对其所做的改编均按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 共享。范围包括 B1 和 A1–C1 参考集、覆盖账本中的衍生数据、词频排名、CEFR 证据和发布词库中的相应数据。再发布时请保留署名、来源、许可链接及修改说明。
+- `vocab.json` 的 `attribution` 字段随词库发布，记录来源、论文、许可及修改内容。应用内的「设置 → 关于」也列出这些信息。
+- 本项目另行编写的中英文释义、荷兰语例句和译文不来自 NT2Lex。中文扩编记录见[全量编写说明](../content/work/full-import/README.md)。[英文编写说明](../content/work/translate-en/INSTRUCTIONS.md)要求以荷兰语原文为依据，中文只用于辨别词义。上述数据许可不涵盖这些独立内容、应用代码或[第三方图标](../public/third-party-licenses.txt)。
 - NC（非商业）数据不能直接用于将来的商业版本。若要商业化，必须先取得 NT2Lex 作者的新授权，或换用许可证允许的来源重新生成参考集。这里只做记录，不在代码里设限。
 - 原始 TSV 默认不随仓库公开，只保留下载地址和 SHA-256。

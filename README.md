@@ -1,201 +1,219 @@
-# Dutch Vocab 荷兰语背单词
+# Dutch Vocab
 
-用中文或英文学习荷兰语的背单词网页：先回忆、再揭晓、按记忆情况评分，FSRS 自动安排复习。学习记录只保存在你自己的浏览器里，没有账号，也没有服务器。
+**English** · [简体中文](README.zh-CN.md)
 
-新用户按浏览器偏好选择中文或英文。可在「设置 → 语言 / Language」切换，学习进度和备注不变。
+Learn Dutch with flashcards in English or Chinese. Recall the meaning, reveal the answer, and rate how well you remembered it. The Free Spaced Repetition Scheduler (FSRS) uses your ratings to schedule reviews. Your progress stays in your browser. You don’t need an account.
 
-**Learning Dutch in English?** Choose **English** under **Settings (设置) → Language (语言)**. You can search in Dutch or English, reveal English meanings and example translations, and switch languages without losing progress or notes.
+On your first visit, the app chooses English or Chinese based on your browser preferences. You can search in Dutch or the selected language and see definitions and example translations in that language. Switch under **Settings (设置) → Language / 语言** any time without losing progress or notes.
 
-- 线上地址：`https://plusero.github.io/jamo-volcab/`（部署后可用，见「部署」）
-- 词库：覆盖 NT2Lex 的 A1–C1 完整参考清单；中文释义和例句为草稿，当前数量及审校状态见 [docs/PROGRESS.md](docs/PROGRESS.md)
+- [Open Dutch Vocab](https://plusero.github.io/jamo-volcab/)
+- The word list covers the full NT2Lex A1–C1 reference list. Definitions, examples and translations still need review. See [content progress](docs/PROGRESS.md) for counts and review status.
+- [Sources and credits](#credits) are also available under **Settings → About**.
 
 ---
 
-## 日常使用
+## Everyday use
 
-### 学习
+### Study a card
 
-1. 打开「今日」，可以看到待复习数、今天还能学的新词数，以及今天已复习了多少。
-2. 点「开始学习」。先看荷兰语，**在心里回忆意思**，然后点「显示答案」。
-3. 按实际情况评分：
+1. Open **Today** to see how many cards are due, how many new words you have left, and how many cards you’ve reviewed.
+2. Select **Start studying**. Read the Dutch word and **try to recall its meaning** before selecting **Show answer**.
+3. Choose the rating that best describes your recall.
 
-| 按钮 | 什么时候选 |
+| Rating | When to use it |
 |---|---|
-| 忘记 | 揭晓前没想起来。**揭晓后才觉得眼熟，也选这个** |
-| 模糊 | 想起来了，但很吃力 |
-| 认识 | 正常想起来了 |
-| 轻松 | 一下就想起来（默认隐藏，在「设置」里开启） |
+| Forgot | You couldn’t recall the meaning. **Choose this even if the answer looked familiar once you saw it.** |
+| Hard | You remembered the meaning with effort. |
+| Good | You remembered it without much effort. |
+| Easy | You remembered it immediately. Enable this optional button under **Settings → Study**. |
 
-4. 评了「忘记」的卡，几分钟后会再出现。「今日」页上的「稍后还有 X 张」就是这些卡。
+Cards marked **Forgot** come back in a few minutes. **Today** counts these cards under “more later today”.
 
-其他操作：
+- **Undo** reverses your last rating.
+- **Skip** sets the card aside for this round without changing its schedule.
+- **Suspend** takes the card out of circulation until you resume it in the word details.
+- **Details** shows meanings, word forms and examples. You can also add notes or star a card.
 
-- **撤销**：撤回上一次评分。
-- **跳过**：这一轮先不看这张卡，不影响它的复习安排。
-- **暂停**：这张卡以后不再出现。可以在词条详情里恢复。
-- **详情**：查看这个词的全部词义、词形、例句，也可以写备注、加收藏。
+On a keyboard, press `Space` to reveal the answer and `1`, `2`, `3` or `4` to rate it. The fourth shortcut requires **Easy** to be enabled.
 
-电脑上的快捷键：`空格` 显示答案，`1` `2` `3`（`4`）评分。
+**Textbook frequency rank** appears on cards, in **Words**, and in the word details. A lower number means the word occurs more frequently in textbooks. The app ranks all original NT2Lex entries by descending `SFI@TOTAL`, breaks ties using the original row order, and keeps the best rank for merged entries. Unmatched entries show “n/a”. See [how ranks are calculated](docs/CONTENT_SOURCES.md#教材词频排名).
 
-学习卡片、词库列表和词条详情会显示「教材词频排名」：将 NT2Lex 全部原始词条按 `SFI@TOTAL` 从高到低排列后的名次，数字越小，教材中越常见。相同分数按原始行顺序排列；合并词条取最高名次。未匹配到的显示「暂无」。计算规则见 [内容来源](docs/CONTENT_SOURCES.md#教材词频排名)。
+**CEFR level** is the first level where the entry appears in NT2Lex. Look beside the part of speech on a card, in **Words**, or below the word title in **Details**. The labels “to review” and “weak evidence” flag uncertain levels. The app keeps the original level until someone reviews the suggestion. Expand **CEFR level evidence (NT2Lex)** to see the raw data. The default checks use frequency F ≥ 2 and dispersion D > 0. These thresholds are project heuristics without official validation. See [how levels are assessed](docs/CONTENT_SOURCES.md#cefr-首次出现与可靠性复核).
 
-CEFR 等级使用 NT2Lex 中首次出现的等级，在学习卡片的词性旁、词库列表和详情页标题下直接显示。若该等级的 F、D 证据未通过复核，会标记「待复核」或「证据不足」；建议等级不会自动采用。可在详情页展开「CEFR 分级依据」查看原始数据。默认的 F ≥ 2、D > 0 是工程启发式阈值，并非官方验证标准；配置与计算规则见 [内容来源](docs/CONTENT_SOURCES.md#cefr-首次出现与可靠性复核)。
+### Set your daily workload
 
-### 每天学多少
+Under **Settings → Study**, the default daily goal is 60 cards, including up to 20 new words. More reviews leave less room for new words. The app sets your allowance when you first open it each day. Refreshing the page keeps that allowance. A new study day starts at 4 a.m. in your selected time zone.
 
-在「设置 → 学习」里调整，默认每日目标 60 张、新词上限 20 个。新词数会随复习量自动减少：复习越多，新词越少。当天第一次打开时额度就定下来了，之后刷新页面不会变。学习日在当地时间凌晨 4 点切换。
+### Look up words and hear pronunciation
 
-### 查词和发音
+After revealing an answer or opening the word details, you can use these tools.
 
-揭晓答案后、以及词条详情页里都有查词按钮：
+- **Google Translate** opens a translation of the word or example sentence.
+- **DeepL word** and **DeepL example** open DeepL with the Dutch text filled in. The target language follows the app language.
+- **ChatGPT** and **Claude** open with a question about the current word and its Dutch examples already filled in.
+- **Gemini**, **Qwen** and **Doubao** copy the question to your clipboard and open the service. Paste the question into the chat. The buttons carry a “paste” label. Qwen and Doubao appear only in the Chinese interface.
+- **Van Dale** opens the subscription dictionary. Sign in and enter the word to search.
+- **Verbix** opens the conjugation page for a Dutch verb. It appears only for verbs.
 
-- **Google 翻译**：查这个词，或者翻译例句。
-- **DeepL 翻译**：选择「DeepL 单词」或「DeepL 例句」，打开带有原文的翻译页面，目标语言跟随界面设置。
-- **问 ChatGPT / Claude**：点击图标，通过带有提问的链接打开聊天页面，自动带入当前词条和荷兰语例句。
-- **问 Gemini / 千问 / 豆包**：点击图标会复制包含当前词条和例句的提问并打开对应网页，需在输入框中手动粘贴；按钮会明确标注「需粘贴」。
-- **Van Dale（需登录）**：Van Dale 的免费在线词典已经停止服务，这个按钮打开的是需要订阅的 Van Dale Online。进入后输入词条搜索。
-- **Verbix（仅动词）**：打开当前荷兰语动词的变位页面。
-- **🔊 发音**：在「设置 → 发音」选择 Google 在线发音或设备语音，单词和例句共用该选择。默认使用设备语音，可选择本机的荷兰语声音；iPhone 开启静音模式时设备语音不会发声。在线发音在点击时将当前荷兰语文本发送给 Google 合成并直接播放，无需预先生成音频，也不受 iPhone 静音模式影响；它需要联网，使用的 Google 翻译兼容接口可能限流或失效。两种方式都支持正常和慢速，选择会随备份保存。
+Under **Settings → Pronunciation**, choose a voice source for both words and examples. Both options support normal and slow playback. Backups include your choice.
 
----
-
-## 备份与恢复（重要）
-
-学习记录只存在当前浏览器里。清除浏览器数据、换手机、换浏览器都会让记录消失。**请定期导出备份**；超过 7 天没导出，「今日」页会提醒你。
-
-### 导出
-
-「设置 → 数据 → 导出备份」。
-
-- iPhone：会弹出分享菜单，选「存储到文件」，保存到 iCloud Drive 或本机。
-- 电脑：直接下载一个 `dutch-vocab-backup-时间.json` 文件。
-
-备份文件只包含你的学习记录（进度、复习历史、备注、设置），不包含词库，所以很小。
-
-### 导入
-
-「设置 → 数据 → 导入备份」，选择备份文件。确认框里会显示备份时间和卡片数量。
-
-> ⚠️ 导入会**覆盖本机现有的全部学习数据**，不会合并。如果本机也有新进度，请先导出一份。
-
-如果文件损坏或格式不对，导入会直接报错，本机原有的数据不受影响。
-
-### 换设备
-
-同一时间只在一台设备上学习。要换设备时：
-
-1. 在旧设备上导出备份。
-2. 在新设备上打开网站，导入这份备份。
-3. 之后就在新设备上学。
-
-两台设备各自学过之后再导入，后导入的会覆盖先学的，**不会合并**。
+- **Device voice** is the default. Choose a Dutch voice installed on your device. On iPhone, turn off Silent Mode to hear it.
+- **Online (Google)** sends the Dutch text to Google when you tap the speaker and plays the generated audio immediately. It works with iPhone Silent Mode on. It requires an internet connection, and the unofficial Google Translate endpoint may limit requests or become unavailable.
 
 ---
 
-## 在 iPhone 上使用
+## Back up and restore your progress
 
-1. 用 Safari 打开网址。
-2. 点分享按钮 → 「添加到主屏幕」。
-3. 以后从主屏幕图标打开，体验接近原生 App，断网也能学习。
+Your study data lives in the current browser. Clearing site data can erase it, and other browsers or devices have their own storage. **Export a backup regularly.** The **Today** page reminds you if more than seven days have passed since your last export.
 
-注意：**Safari 标签页和主屏幕图标里的数据可能是分开的。** 如果你先在 Safari 里学过，再添加到主屏幕，请在 Safari 里导出备份，然后在主屏幕版里导入。
+### Export a backup
 
-**使用默认的设备语音时，请关闭 iPhone 的静音模式才能听到发音。**
+Go to **Settings → Data → Export backup**.
 
-## 更新应用
+- On iPhone, choose **Save to Files** in the share sheet and save to iCloud Drive or your device.
+- On a computer, the browser downloads a file named `dutch-vocab-backup-<timestamp>.json`.
 
-部署新版本后，应用底部会出现「有新版本」提示。点「更新」会立即刷新；点「稍后」，下次打开时再更新。更新不会影响学习记录。
+Backups stay small because they contain only your study data, including progress, review history, notes and settings. The app supplies the vocabulary separately.
 
-## 出错了怎么办
+### Import a backup
 
-| 情况 | 处理 |
+Go to **Settings → Data → Import backup** and select the file. Check the backup date and card count in the confirmation dialog.
+
+> **Importing replaces all study data in this browser.** If you have new progress here, export it first. You can’t merge two backups.
+
+If the file is corrupt or has an invalid format, the app reports an error and leaves your existing data intact.
+
+### Switch devices
+
+Study on one device at a time to keep a single history.
+
+1. Export a backup on the old device.
+2. Open the app on the new device and import the backup.
+3. Continue studying on the new device.
+
+If you study on both devices independently, importing one device’s backup will overwrite the other device’s progress.
+
+---
+
+## Use Dutch Vocab on iPhone
+
+1. Open [Dutch Vocab](https://plusero.github.io/jamo-volcab/) in Safari.
+2. Tap **Share → Add to Home Screen**.
+3. Launch the app from its Home Screen icon. Once the app has cached its files, you can study offline.
+
+**Safari and the Home Screen app may store data separately.** If you started studying in Safari, export a backup there and import it into the Home Screen app.
+
+**Turn off Silent Mode to hear the default device voice.** Online pronunciation also works with Silent Mode on.
+
+## Update the app
+
+When a new version is available, a banner appears at the bottom of the app. Choose **Update** to reload immediately or **Later** to defer the update until a future visit. Updates preserve your study data.
+
+## Troubleshooting
+
+| Problem | What to do |
 |---|---|
-| 出现「出错了」页面 | 先点「导出备份」保存一份，再点「刷新」。大多数问题刷新后就好了。如果反复出现，记下错误信息。 |
-| 学习记录不见了 | 浏览器数据可能被清除了，或者你打开的是另一个浏览器、另一种模式（例如无痕模式、主屏幕版）。用最近的备份导入恢复。 |
-| 无痕或隐私模式 | 关掉页面后记录可能不会保留，请用正常模式学习。 |
-| 发音无声或失败 | 在「设置 → 发音」试听两种方式。在线方式检查网络及错误提示；设备语音需有可用的荷兰语声音。iPhone 上设备语音无声时，先关闭静音模式（侧边开关或操作按钮），或改用在线发音。 |
+| “Something went wrong” | Select **Export backup** first, then **Reload**. If the error returns, record the error message. |
+| Missing progress | Check whether you opened a different browser, a private window or the Home Screen app. If your data was cleared, restore your latest backup. |
+| Private browsing | Use a regular browser window. Private windows may discard progress when you close them. |
+| Silent or failed pronunciation | Test both sources under **Settings → Pronunciation**. For online audio, check your connection and any error message. For device speech, choose an available Dutch voice. On iPhone, turn off Silent Mode or switch to online pronunciation. |
 
 ---
 
-## 部署（维护者）
+## Deploy to GitHub Pages
 
-网站托管在 GitHub Pages，由 [.github/workflows/deploy.yml](.github/workflows/deploy.yml) 自动构建和发布。
+The [GitHub Actions workflow](.github/workflows/deploy.yml) builds and publishes the site.
 
-**第一次部署**
+1. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push to `main`.
+3. Follow the workflow under **Actions**. It checks types, runs lint and tests, validates the vocabulary, then builds and deploys the site.
+4. Open `https://<owner>.github.io/<repository>/`.
 
-1. 在 GitHub 仓库里打开 Settings → Pages，把 Source 设为 **GitHub Actions**。
-2. 把代码推送到 `main` 分支。
-3. 在 Actions 页面等 workflow 跑完。它会依次做类型检查、lint、测试和词库校验，再构建并发布。
-4. 网址是 `https://<owner>.github.io/<仓库名>/`。
+Each subsequent push to `main` triggers deployment. Pull requests run the checks and build without publishing.
 
-**之后**：每次推送到 `main` 都会自动发布。PR 只跑检查，不发布。
+The workflow sets `BASE_PATH` from the repository name. For a custom domain serving the app at the root or a root site at `<owner>.github.io`, set `BASE_PATH` to `/`.
 
-站点的子路径来自仓库名（workflow 里的 `BASE_PATH`）。如果使用自定义域名或 `<owner>.github.io` 根站点，把 `BASE_PATH` 改成 `/`。
+> Anyone can open the public GitHub Pages site. Each visitor’s progress stays in their own browser.
 
-> GitHub Pages 的站点是公开的，任何人都能打开。但每个人的学习记录只存在各自的浏览器里，别人看不到你的记录。
+## Local development
 
-## 本地开发（维护者）
-
-需要 Node.js 24。
+Use Node.js 24.
 
 ```bash
-npm ci                    # 安装依赖
-npm run content:build     # 生成 vocab.json 和 vocab-en.json（第一次运行前必须执行）
-npm run dev               # 开发服务器 → http://localhost:5173/dutch-vocab/
+npm ci                    # Install dependencies
+npm run content:build     # Generate vocab.json and vocab-en.json before the first run
+npm run dev               # Start the dev server at http://localhost:5173/dutch-vocab/
 
-npm run typecheck         # 类型检查
+npm run typecheck
 npm run lint
-npm test                  # 单元测试
-npm run test:integration  # 集成测试（学习流程、备份）
-npx playwright install chromium     # 第一次运行 E2E 前执行
-npx playwright test --project=desktop-chrome   # E2E：学习 → 刷新 → 导出 → 导入
+npm test                  # Unit tests
+npm run test:integration  # Study flow and backups
+npx playwright install chromium                # Once before the first end-to-end run
+npx playwright test --project=desktop-chrome   # Study, refresh, export and import
 ```
 
-代码约定见 [实施计划](docs/Dutch_Vocabulary_App_Implementation_Plan.md) 第 1–2 节，要点是「let it crash」：只在导入文件、构建词库这两个边界做校验，不写防御性的 try/catch，所有错误统一交给顶层错误页处理。
+Sections 1–2 of the [implementation plan](docs/Dutch_Vocabulary_App_Implementation_Plan.md) describe the coding conventions. Validate data when importing backups and building the vocabulary. Let unexpected errors reach the top-level error page.
 
-## 词库维护（维护者）
+## Maintain the vocabulary
 
-词库源文件在 `content/curated/*.json`，构建时合并成 `public/vocabulary/vocab.json`。英文释义在 `content/translations/en/*.json`（与 curated 同名，按 sense ID 索引），构建成 `public/vocabulary/vocab-en.json`，应用仅在选择英文时解析英文词库。离线缓存包含两份文件。
+The build combines `content/curated/*.json` into `public/vocabulary/vocab.json`. Matching files in `content/translations/en/` hold English translations keyed by sense ID. The build writes them to `public/vocabulary/vocab-en.json`. Both files are cached offline. The app parses the English file only when English is selected.
 
-### 继续编写下一批
+### Prepare a batch
 
 ```bash
-npm run content:batches -- 6000   # 按词频取前 6000 项，把还没做的写成 content/work/batch-NNN.json
-# 按 content/work/GUIDE.md 编写每个批次（可交给 AI agent），每批产出两个文件：
-#   content/curated/batch-NNN.json           词条和词义
-#   content/coverage/ledger/batch-NNN.jsonl  每个参考项一行：included 或 excluded + 理由
-npm run content:validate          # 结构和必需字段检查
-npm run content:coverage          # 生成 content/coverage/coverage-report.md 和 missing-items.csv
-npm run content:coverage -- --all --strict # A1–C1 全量覆盖与账本检查
-npm run content:build             # 生成 vocab.json 和 vocab-en.json（新词顺序按词频自动排序）
+npm run content:batches -- 6000   # Find outstanding entries among the top 6,000 by frequency
 ```
 
-新增或修改词义后，要同时补上或更新 `content/translations/en/` 里对应的英文：`gloss`（释义）、`examples`（与中文例句一一对应的英文译文）、`collocations`（有搭配时，保留荷兰语部分，后面换成英文）。缺少英文、条数不一致或残留中文时，`content:validate` 和 `content:build` 都会报错。
+Follow the [writing guide](content/work/GUIDE.md) for each `content/work/batch-NNN.json`. You can assign this work to an AI agent. Each batch produces two files.
 
-### 人工审核与修改
+- `content/curated/batch-NNN.json` contains entries and their senses.
+- `content/coverage/ledger/batch-NNN.jsonl` records each reference item as `included` or `excluded`, with a reason for each exclusion.
 
-- 审核过的词义，把 `review` 从 `"draft"` 改成 `"reviewed"`。`review` 只记录中文的审校状态；英文释义与例句译文由 AI 根据荷兰语词条和例句生成，同样是未经人工审校的草稿。
-- 可以随时修改释义、例句和词形，学习进度不受影响。
-- **不要改 `id`**，也**不要删除已发布的词义**。学习记录是按词义 ID 关联的。不想要的词义，加上 `"retired": true`。
-- 要在参考清单之外加词，放在 `content/curated/extra.json` 里，不计入覆盖率。
+Whenever you add or edit a sense, update its English entry in `content/translations/en/`. Provide a `gloss`, one English translation per Dutch sentence in `examples`, and matching `collocations` where present. Keep the Dutch phrase in each collocation and translate its explanation into English. Both validation and the build reject missing translations, mismatched counts and leftover Chinese text.
 
-### 来源与许可
+```bash
+npm run content:validate                  # Check structure and required fields
+npm run content:coverage                  # Write coverage-report.md and missing-items.csv in content/coverage/
+npm run content:coverage -- --all --strict # Check A1–C1 coverage and ledger entries
+npm run content:build                     # Build both vocabulary files and order new words by frequency
+```
 
-参考清单来自 NT2Lex（CC BY-NC-SA 4.0，**禁止商业用途**），详见 [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md)。原始 TSV 不放进仓库，需要时运行 `npm run content:fetch` 下载，会自动校验 hash。
+### Review and edit entries
 
-完整清单在 `content/manifests/reference-set-all-v1.json`，含 A1–C1 各级频次、首次出现等级，以及逐项说明原因的噪声排除项；原 B1 清单继续保留。NT2Lex 本身不提供中文释义和例句，新增中文词卡由 GPT-6 Luna 子代理分批编写，统一标记为 `draft`，仍需人工审校。每个参考项的收录词义或排除原因均记录在覆盖账本中。
+- After reviewing a Chinese sense, change `review` from `"draft"` to `"reviewed"`. This field tracks Chinese review only. The AI-generated English definitions and example translations are drafts based on the Dutch text and still need human review.
+- You can edit definitions, examples and word forms without affecting study progress.
+- **Keep every published sense and its original `id`.** Study records use that ID. To withdraw a sense, set `"retired": true`.
+- Put entries outside the reference list in `content/curated/extra.json`. They do not count toward coverage.
 
-## 目录
+<a id="credits"></a>
+
+## Sources and credits
+
+**Vocabulary and levels**
+Thank you to Anaïs Tack, Thomas François, Piet Desmet and Cédrick Fairon for [NT2Lex](https://cental.uclouvain.be/cefrlex/nt2lex/download/) ([2018 paper](https://doi.org/10.18653/v1/W18-0514)). Dutch Vocab normalizes, merges and filters CGN v01 entries and computes textbook frequency ranks and CEFR levels. The original data and these adaptations are available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), which requires attribution, noncommercial use and sharing adaptations under the same terms.
+
+**Definitions and examples**
+The project used OpenAI’s GPT-6 Luna to expand the Chinese flashcards and Dutch examples. AI also helped draft English definitions and translations from the Dutch text. These drafts need human review. External lookup services open only when you select them.
+
+**Scheduling and pronunciation**
+Thanks to Jarrett Ye and the [Open Spaced Repetition](https://github.com/open-spaced-repetition) community for developing [FSRS](https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler). Dutch Vocab schedules reviews with [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs). Device speech uses the browser’s Web Speech API. Online pronunciation uses [Google Translate](https://translate.google.com/).
+
+**Software and icons**
+The app uses React, React Router, Dexie, Zod, TypeScript, Vite, vite-plugin-pwa and Workbox. Pillow generates the app icons. The [third-party notices](public/third-party-licenses.txt) credit Simple Icons, LobeHub and the official Doubao avatar. Production builds include the bundled dependency licenses in `dependency-licenses.txt`.
+
+See [content sources](docs/CONTENT_SOURCES.md) for full citations, processing rules and license scope for both NT2Lex editions. Run `npm run content:fetch` to download and verify the original TSV files, which are excluded from the repository. The full reference list is in `content/manifests/reference-set-all-v1.json`. The original B1 list is also retained. The coverage ledger maps each reference item to its included senses or explains its exclusion.
+
+## Repository layout
 
 ```text
-src/domain/        纯 TS：类型、学习日、调度（ts-fsrs）、每日计划
-src/application/   学习、备份、词库、备注、设置
-src/data/db.ts     IndexedDB（Dexie）：cards、reviewLogs、dayPlans、notes、settings
-src/features/      各页面
-src/i18n/          界面文案（中文、英文）
-src/platform/      查词链接、语音、文件分享
-content/           词库源文件、英文释义、参考清单、覆盖账本
-scripts/           词库脚本（fetch / normalize / batches / validate / coverage / build）
-tests/             unit、integration、e2e
-docs/              实施计划、进度、内容来源
+src/domain/        TypeScript types, study days, scheduling (ts-fsrs) and daily plans
+src/application/   Study sessions, backups, vocabulary, notes and settings
+src/data/db.ts     IndexedDB (Dexie) tables for cards, reviewLogs, dayPlans, notes and settings
+src/features/      App pages
+src/i18n/          Chinese and English interface text
+src/platform/      Lookup links, speech and file sharing
+content/           Vocabulary, English translations, reference lists and coverage ledger
+scripts/           Vocabulary scripts (fetch / normalize / batches / validate / coverage / build)
+tests/             Unit, integration and end-to-end tests
+docs/              Implementation plan, progress and content sources
 ```

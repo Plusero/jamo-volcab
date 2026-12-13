@@ -8,9 +8,15 @@ import { loadCurated, loadTranslations, validateTranslations, validateVocab } fr
 import { CefrThresholds } from '../src/domain/types';
 import type { CefrAssessment } from '../src/domain/types';
 import { classifyCefr } from './nt2lex-cefr';
+import { sources } from '../content/sources/sources.json';
 
 const cefrThresholds = CefrThresholds.parse(JSON.parse(readFileSync('content/sources/cefr-config.json', 'utf8')));
-const vocab = { ...loadCurated(), cefr_thresholds: cefrThresholds };
+const { name, pageUrl, citation, paperUrl, license, licenseUrl } = sources.find((s) => s.role === 'primary-reference')!;
+const attribution = {
+  name, pageUrl, citation, paperUrl, license, licenseUrl,
+  changes: 'Dutch Vocab normalized and merged entries, filtered the list, ranked textbook frequencies and derived CEFR levels. The license covers the NT2Lex data and these adaptations.',
+};
+const vocab = { ...loadCurated(), cefr_thresholds: cefrThresholds, attribution };
 const { ranks: textbookRanks } = JSON.parse(readFileSync('content/manifests/nt2lex-frequency-v1.json', 'utf8')) as {
   ranks: Record<string, number>;
 };

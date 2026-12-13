@@ -49,12 +49,12 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,json,txt}'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 16 * 1024 * 1024, // vocab.json
       },
     }),
   ],
-  build: { target: 'es2022' },
+  build: { target: 'es2022', license: { fileName: 'dependency-licenses.txt' } },
 });
