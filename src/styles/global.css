@@ -1,6 +1,6 @@
 /* 设计令牌：页面用 CSS Modules，颜色/间距一律引用这里的变量。
    两套配色（设置 → 外观）× 浅色/深色。评分色只用于评分，强调色与四个评分色保持可区分：
-   - 标准：玫红 → 蜂蜜黄 → 叶绿 → 宁静蓝，饱和度适中；强调色为梅子紫。
+   - 标准：玫红 → 蜂蜜黄 → 叶绿 → 宁静蓝，饱和度适中；强调色沿用品牌橙。
    - 色弱友好（data-palette="colorblind"）：暖=没想起（锈红、赭黄）→ 冷=想起（钢蓝、深青），
      各评分色在红/绿/蓝色弱模拟下仍可区分；强调色为墨色。
    所有评分色与卡片、页面背景的对比度 ≥ 4.5:1。 */
@@ -12,7 +12,7 @@
   --border: #e4ded4;
   --control-border: #8c8375;
   --accent-text: #ffffff;
-  --accent: #793c73;
+  --accent: #b84307;
   --again: #bc364a;
   --hard: #996119;
   --good: #3f7a45;
@@ -44,7 +44,7 @@
     --border: #3a3732;
     --control-border: #857d71;
     --accent-text: #171614;
-    --accent: #d7ade2;
+    --accent: #ff7a2e;
     --again: #e78e85;
     --hard: #e8c170;
     --good: #8fc994;
@@ -68,7 +68,7 @@
   --border: #3a3732;
   --control-border: #857d71;
   --accent-text: #171614;
-  --accent: #d7ade2;
+  --accent: #ff7a2e;
   --again: #e78e85;
   --hard: #e8c170;
   --good: #8fc994;
