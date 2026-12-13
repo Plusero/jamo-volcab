@@ -1,10 +1,10 @@
 /**
  * npm run content:build
- * 校验后生成 public/vocabulary/vocab.json。版本号 = <YYYYMMDD>-<内容 sha256 前 8 位>。
+ * 校验后生成 public/vocabulary/vocab.json 和英文释义 vocab-en.json。版本号 = <YYYYMMDD>-<内容 sha256 前 8 位>。
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { loadCurated, validateVocab } from './content-lib';
+import { loadCurated, loadTranslations, validateTranslations, validateVocab } from './content-lib';
 import { CefrThresholds } from '../src/domain/types';
 import type { CefrAssessment } from '../src/domain/types';
 import { classifyCefr } from './nt2lex-cefr';
@@ -52,14 +52,17 @@ vocab.senses.sort((a, b) => {
   }
   return 0; // 保留原 B1 同频词及同词多个词义的相对顺序。
 });
-const problems = validateVocab(vocab);
+const translations = loadTranslations();
+const problems = [...validateVocab(vocab), ...validateTranslations(vocab.senses, translations)];
 if (problems.length > 0) {
   for (const p of problems) console.error(`✘ ${p}`);
   console.error(`共 ${problems.length} 个问题，未生成 vocab.json`);
   process.exit(1);
 }
 
-const hash = createHash('sha256').update(JSON.stringify(vocab)).digest('hex').slice(0, 8);
+// 英文只保留当前词库里的词义，顺序与 vocab.json 一致。
+const enSenses = Object.fromEntries(vocab.senses.map((s) => [s.id, translations[s.id]]));
+const hash = createHash('sha256').update(JSON.stringify(vocab)).update(JSON.stringify(enSenses)).digest('hex').slice(0, 8);
 const date = new Date().toISOString().slice(0, 10).replaceAll('-', '');
 const version = `${date}-${hash}`;
 const json = JSON.stringify({ version, ...vocab });
@@ -67,3 +70,6 @@ const json = JSON.stringify({ version, ...vocab });
 mkdirSync('public/vocabulary', { recursive: true });
 writeFileSync('public/vocabulary/vocab.json', json);
 console.log(`✔ vocab.json version=${version} (${Buffer.byteLength(json)} bytes, ${vocab.lexemes.length} lexemes, ${vocab.senses.length} senses)`);
+const enJson = JSON.stringify({ version, language: 'en', senses: enSenses });
+writeFileSync('public/vocabulary/vocab-en.json', enJson);
+console.log(`✔ vocab-en.json (${Buffer.byteLength(enJson)} bytes)`);

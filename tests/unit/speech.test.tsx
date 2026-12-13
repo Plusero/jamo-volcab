@@ -6,8 +6,13 @@ import { WordFront } from '../../src/features/study/WordFront';
 import { PrefsSettings } from '../../src/features/settings/PrefsSettings';
 import { useApp, type AppState } from '../../src/app/AppContext';
 import { DEFAULT_SETTINGS } from '../../src/application/settings';
+import { MESSAGES } from '../../src/i18n/messages';
 
-vi.mock('../../src/app/AppContext', () => ({ useApp: vi.fn() }));
+// 默认中文界面；个别测试再用 mockReturnValue 提供 db、settings 等。
+vi.mock('../../src/app/AppContext', async () => {
+  const { MESSAGES } = await import('../../src/i18n/messages');
+  return { useApp: vi.fn(() => ({ t: MESSAGES.zh, vocab: { language: 'zh' } })) };
+});
 
 class Utterance {
   voice: SpeechSynthesisVoice | null = null;
@@ -140,7 +145,7 @@ it('页面释放自己的朗读时不会停止另一张卡片随后发起的朗�
 
 it('单词与例句默认通过设备语音朗读，显示系统错误，再次点击清除旧错误', () => {
   render(<WordFront lexeme={{ id: 'fiets', lemma: 'fiets', pos: 'noun' }}
-    examples={[{ nl: 'Ik heb een fiets.', zh: '我有一辆自行车。' }]}
+    examples={[{ nl: 'Ik heb een fiets.', translation: '我有一辆自行车。' }]}
     revealed={false} isNew voice={voice} rate="normal" />);
   synth.speak.mockImplementationOnce((utterance) => {
     utterance.onerror!({ error: 'synthesis-failed' } as SpeechSynthesisErrorEvent);
@@ -155,14 +160,14 @@ it('单词与例句默认通过设备语音朗读，显示系统错误，再次�
 
 it('设置列出设备荷兰语语音，保存选择并用选中的语音试听', () => {
   const updateSettings = vi.fn();
-  vi.mocked(useApp).mockReturnValue({ settings: { ...DEFAULT_SETTINGS, speechMode: 'system' }, updateSettings } as unknown as AppState);
+  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, settings: { ...DEFAULT_SETTINGS, speechMode: 'system' }, updateSettings } as unknown as AppState);
   const { rerender } = render(<PrefsSettings />);
   const select = screen.getByRole('combobox', { name: '朗读语音' });
   expect(screen.getByRole('option', { name: 'Ellen（nl-BE）' })).toBeInTheDocument();
   expect(screen.queryByRole('option', { name: /English/ })).not.toBeInTheDocument();
   fireEvent.change(select, { target: { value: 'ellen' } });
   expect(updateSettings).toHaveBeenCalledWith({ speechVoiceURI: 'ellen' });
-  vi.mocked(useApp).mockReturnValue({ settings: { ...DEFAULT_SETTINGS, speechMode: 'system', speechVoiceURI: 'ellen' }, updateSettings } as unknown as AppState);
+  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, settings: { ...DEFAULT_SETTINGS, speechMode: 'system', speechVoiceURI: 'ellen' }, updateSettings } as unknown as AppState);
   rerender(<PrefsSettings />);
   fireEvent.click(screen.getByRole('button', { name: '试听 Ellen' }));
   expect(synth.speak.mock.calls[0]![0].voice).toBe(ellen);

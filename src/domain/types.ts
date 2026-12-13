@@ -54,6 +54,8 @@ export const Settings = z.object({
   theme: z.enum(['system', 'light', 'dark']),
   // 旧版设置和备份没有此字段，按标准配色处理
   palette: z.enum(['standard', 'colorblind']).optional(),
+  // 界面和释义语言；旧版设置和备份没有此字段，按中文处理
+  language: z.enum(['zh', 'en']).optional(),
   lastExportAtMs: z.number().nullable(),
 });
 export type Settings = z.infer<typeof Settings>;
@@ -141,3 +143,19 @@ export const Vocab = z.object({
   senses: z.array(Sense),
 });
 export type Vocab = z.infer<typeof Vocab>;
+
+/** 一个词义的另一种释义语言；examples、collocations 与原词义一一对应。 */
+export const SenseTranslation = z.object({
+  gloss: z.string().min(1),
+  examples: z.array(z.string().min(1)).min(1),
+  collocations: z.array(z.string().min(1)).optional(),
+});
+export type SenseTranslation = z.infer<typeof SenseTranslation>;
+
+/** public/vocabulary/vocab-en.json：英文释义，按 sense id 索引；version 与 vocab.json 相同。 */
+export const VocabTranslation = z.object({
+  version: z.string(),
+  language: z.literal('en'),
+  senses: z.record(z.string(), SenseTranslation),
+});
+export type VocabTranslation = z.infer<typeof VocabTranslation>;

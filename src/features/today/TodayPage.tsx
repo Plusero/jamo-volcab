@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../app/AppContext';
+import { languageOf } from '../../application/settings';
 import { getToday, type Today } from '../../application/study';
+import china from '../../assets/china.svg';
+import uk from '../../assets/uk.svg';
+import { LANGUAGES, LANGUAGE_NAMES } from '../../i18n/messages';
 import styles from './TodayPage.module.css';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const FLAGS = { zh: china, en: uk };
 
 export function TodayPage() {
-  const { db, vocab, settings } = useApp();
+  const { db, vocab, settings, updateSettings, t } = useApp();
   const [today, setToday] = useState<Today | null>(null);
   const [, setCrash] = useState();
 
@@ -16,9 +21,9 @@ export function TodayPage() {
       .then(setToday)
       // 交给 ErrorBoundary：在渲染期间抛出
       .catch((e: unknown) => setCrash(() => { throw e; }));
-  }, [db, vocab]);
+  }, [db, vocab.senseOrder]);
 
-  if (!today) return <div className="loading">加载中…</div>;
+  if (!today) return <div className="loading">{t.common.loading}</div>;
 
   const { queue } = today;
   const dueNow = queue.due.length;
@@ -28,40 +33,50 @@ export function TodayPage() {
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.title}>今日</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>{t.today.title}</h1>
+        <fieldset className={styles.languages} aria-label={t.settings.language}>
+          {LANGUAGES.map((language) => (
+            <label key={language} lang={language === 'zh' ? 'zh-CN' : 'en'}>
+              <input type="radio" name="language" checked={languageOf(settings) === language}
+                onChange={() => updateSettings({ language })} />
+              <img src={FLAGS[language]} alt="" width="24" height="16" />
+              {LANGUAGE_NAMES[language]}
+            </label>
+          ))}
+        </fieldset>
+      </header>
 
-      <section className={`card ${styles.stats}`} aria-label="今日概况">
-        <Stat value={dueNow} label="待复习" />
-        <Stat value={newLeft} label="新词余量" />
-        <Stat value={today.reviewedToday} label="今日已复习" />
+      <section className={`card ${styles.stats}`} aria-label={t.today.overview}>
+        <Stat value={dueNow} label={t.today.due} />
+        <Stat value={newLeft} label={t.today.newLeft} />
+        <Stat value={today.reviewedToday} label={t.today.reviewedToday} />
       </section>
-      {queue.laterToday > 0 && <p className="muted">稍后还有 {queue.laterToday} 张</p>}
+      {queue.laterToday > 0 && <p className="muted">{t.today.later(queue.laterToday)}</p>}
 
       {finished ? (
-        <p className={styles.done}>今天完成了 🎉</p>
+        <p className={styles.done}>{t.today.done}</p>
       ) : (
-        <Link to="/study" className={`btn primary ${styles.start}`}>开始学习</Link>
+        <Link to="/study" className={`btn primary ${styles.start}`}>{t.today.start}</Link>
       )}
 
       {needBackup && (
         <Link to="/settings" className={`card ${styles.backup}`}>
-          <strong>该备份了</strong>
+          <strong>{t.today.backupDue}</strong>
           <span className="muted">
-            {settings.lastExportAtMs === null ? '你还没有导出过学习数据。' : '距上次导出已超过 7 天。'}
-            去设置里导出一份，换设备或清理浏览器数据时不会丢进度。
+            {settings.lastExportAtMs === null ? t.today.neverExported : t.today.exportOld}
+            {' '}{t.today.backupHint}
           </span>
         </Link>
       )}
 
-      <aside className={`card ${styles.storageNotice}`} aria-label="数据保存与同步">
-        <strong>数据保存在当前浏览器</strong>
-        <p className="muted">
-          学习进度、备注和设置会自动保存在本机，不会上传云端，也不会在不同设备或浏览器间自动同步。
-        </p>
-        <Link to="/settings">查看备份与换设备说明</Link>
+      <aside className={`card ${styles.storageNotice}`} aria-label={t.today.storageLabel}>
+        <strong>{t.today.storageTitle}</strong>
+        <p className="muted">{t.today.storageBody}</p>
+        <Link to="/settings">{t.today.storageLink}</Link>
       </aside>
 
-      <p className={`muted ${styles.version}`}>词库版本 {vocab.version}</p>
+      <p className={`muted ${styles.version}`}>{t.today.vocabVersion(vocab.version)}</p>
     </div>
   );
 }

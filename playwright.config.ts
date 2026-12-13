@@ -8,6 +8,8 @@ export default defineConfig({
   ],
   use: {
     baseURL: 'http://localhost:4173/dutch-vocab/',
+    // 新用户的界面语言跟随浏览器；端到端测试按中文界面编写。
+    locale: 'zh-CN',
   },
   webServer: {
     command: 'npm run build && npm run preview',

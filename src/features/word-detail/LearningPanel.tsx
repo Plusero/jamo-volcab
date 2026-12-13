@@ -8,7 +8,7 @@ import styles from './WordDetailPage.module.css';
 
 /** 学习状态、暂停/恢复、备注和收藏。 */
 export function LearningPanel({ senseId }: { senseId: string }) {
-  const { db } = useApp();
+  const { db, t } = useApp();
   const load = useCallback(async () => ({
     card: await db.cards.get(senseId),
     reviews: await db.reviewLogs.where('senseId').equals(senseId).count(),
@@ -21,32 +21,32 @@ export function LearningPanel({ senseId }: { senseId: string }) {
 
   return (
     <section className="card">
-      <h2>学习状态</h2>
+      <h2>{t.detail.learning}</h2>
       <div>
         {card
-          ? <>下次复习：{formatDateTime(card.dueAtMs)}{card.suspended && '（已暂停）'}</>
-          : '未学'}
+          ? <>{t.detail.nextReview(formatDateTime(card.dueAtMs, t.locale))}{card.suspended && t.detail.suspended}</>
+          : t.detail.notStarted}
       </div>
-      <div className="muted">复习次数：{reviews}</div>
+      <div className="muted">{t.detail.reviewCount(reviews)}</div>
       <div className="row" style={{ margin: '8px 0' }}>
         <button
           className="btn"
           onClick={async () => { await setSuspended(db, senseId, !card?.suspended, Date.now()); reload(); }}
         >
-          {card?.suspended ? '恢复' : '暂停'}
+          {card?.suspended ? t.detail.resume : t.detail.suspend}
         </button>
         <button
           className="btn"
           aria-pressed={note.starred}
           onClick={async () => { await updateNote(db, senseId, { starred: !note.starred }); reload(); }}
         >
-          {note.starred ? '★ 已收藏' : '☆ 收藏'}
+          {note.starred ? t.detail.starred : t.detail.star}
         </button>
       </div>
       <textarea
         className={styles.note}
-        aria-label="备注"
-        placeholder="备注"
+        aria-label={t.common.note}
+        placeholder={t.common.note}
         value={draft ?? note.text}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={async () => {

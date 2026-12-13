@@ -4,13 +4,18 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useApp, type AppState } from '../../src/app/AppContext';
 import { DEFAULT_SETTINGS } from '../../src/application/settings';
 import { StudySettings } from '../../src/features/settings/StudySettings';
+import { MESSAGES } from '../../src/i18n/messages';
 
-vi.mock('../../src/app/AppContext', () => ({ useApp: vi.fn() }));
+// 默认中文界面；个别测试再用 mockReturnValue 提供 db、settings 等。
+vi.mock('../../src/app/AppContext', async () => {
+  const { MESSAGES } = await import('../../src/i18n/messages');
+  return { useApp: vi.fn(() => ({ t: MESSAGES.zh, vocab: { language: 'zh' } })) };
+});
 const updateSettings = vi.fn();
 
 beforeEach(() => {
   updateSettings.mockReset();
-  vi.mocked(useApp).mockReturnValue({ settings: DEFAULT_SETTINGS, updateSettings } as unknown as AppState);
+  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, settings: DEFAULT_SETTINGS, updateSettings } as unknown as AppState);
 });
 afterEach(cleanup);
 

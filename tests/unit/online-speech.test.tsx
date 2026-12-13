@@ -7,8 +7,13 @@ import { WordFront } from '../../src/features/study/WordFront';
 import { PrefsSettings } from '../../src/features/settings/PrefsSettings';
 import { useApp, type AppState } from '../../src/app/AppContext';
 import { DEFAULT_SETTINGS } from '../../src/application/settings';
+import { MESSAGES } from '../../src/i18n/messages';
 
-vi.mock('../../src/app/AppContext', () => ({ useApp: vi.fn() }));
+// 默认中文界面；个别测试再用 mockReturnValue 提供 db、settings 等。
+vi.mock('../../src/app/AppContext', async () => {
+  const { MESSAGES } = await import('../../src/i18n/messages');
+  return { useApp: vi.fn(() => ({ t: MESSAGES.zh, vocab: { language: 'zh' } })) };
+});
 
 class AudioMock {
   static instances: AudioMock[] = [];
@@ -108,13 +113,13 @@ it('播放权限拒绝会显示错误，而不是报告播放结束', async () =
   const onState = vi.fn();
   playOnlineSpeech('fiets', 'normal', onError, onState);
   await Promise.resolve();
-  expect(onError).toHaveBeenCalledWith('浏览器阻止了播放，请再次点击喇叭。');
+  expect(onError).toHaveBeenCalledWith('blocked');
   expect(onState).not.toHaveBeenCalled();
 });
 
 it('没有系统语音也可播放单词和例句，网络错误可见，离开卡片停止播放', () => {
   const { unmount } = render(<WordFront lexeme={{ id: 'fiets', lemma: 'fiets', article: 'de', pos: 'noun' }}
-    examples={[{ nl: 'Ik heb een fiets.', zh: '我有一辆自行车。' }]}
+    examples={[{ nl: 'Ik heb een fiets.', translation: '我有一辆自行车。' }]}
     revealed={false} isNew voice={null} rate="normal" speechMode="online" />);
   fireEvent.click(screen.getByRole('button', { name: '朗读单词' }));
   expect(new URL(AudioMock.instances[0]!.src).searchParams.get('q')).toBe('de fiets');
@@ -133,19 +138,19 @@ it('新设置和旧设置默认设备语音，用户仍可选择在线发音', (
   expect(DEFAULT_SETTINGS.speechMode).toBe('system');
   const { speechMode: _mode, ...legacySettings } = DEFAULT_SETTINGS;
   const updateSettings = vi.fn();
-  vi.mocked(useApp).mockReturnValue({ settings: legacySettings, updateSettings } as unknown as AppState);
+  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, settings: legacySettings, updateSettings } as unknown as AppState);
   const { rerender } = render(<PrefsSettings />);
   expect(screen.getByRole('radio', { name: '设备语音' })).toBeChecked();
   fireEvent.click(screen.getByRole('radio', { name: '在线发音（Google）' }));
   expect(updateSettings).toHaveBeenCalledWith({ speechMode: 'online' });
-  vi.mocked(useApp).mockReturnValue({ settings: { ...legacySettings, speechMode: 'online' }, updateSettings } as unknown as AppState);
+  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, settings: { ...legacySettings, speechMode: 'online' }, updateSettings } as unknown as AppState);
   rerender(<PrefsSettings />);
   expect(screen.getByRole('radio', { name: '在线发音（Google）' })).toBeChecked();
   fireEvent.click(screen.getByRole('button', { name: '试听在线发音' }));
   expect(AudioMock.instances[0]!.play).toHaveBeenCalledOnce();
   fireEvent.click(screen.getByRole('radio', { name: '设备语音' }));
   expect(updateSettings).toHaveBeenCalledWith({ speechMode: 'system' });
-  vi.mocked(useApp).mockReturnValue({ settings: { ...legacySettings, speechMode: 'system' }, updateSettings } as unknown as AppState);
+  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, settings: { ...legacySettings, speechMode: 'system' }, updateSettings } as unknown as AppState);
   rerender(<PrefsSettings />);
   expect(screen.getByRole('radio', { name: '设备语音' })).toBeChecked();
   expect(AudioMock.instances[0]!.pause).toHaveBeenCalledOnce();

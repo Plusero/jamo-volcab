@@ -1,5 +1,7 @@
 import { Component, type ReactNode } from 'react';
 import { downloadFile } from '../platform/files';
+import { MESSAGES } from '../i18n/messages';
+import { pageLanguage } from '../platform/theme';
 import { db } from './AppContext';
 
 /**
@@ -35,14 +37,15 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: u
   render() {
     const { error } = this.state;
     if (!error) return this.props.children;
+    const t = MESSAGES[pageLanguage()].error;
     const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
     return (
       <main className="error-screen">
-        <h1>出错了</h1>
+        <h1>{t.title}</h1>
         <pre>{message}</pre>
         <div className="row">
-          <button className="btn primary" onClick={() => location.reload()}>刷新</button>
-          <button className="btn" onClick={this.exportNow}>导出备份</button>
+          <button className="btn primary" onClick={() => location.reload()}>{t.reload}</button>
+          <button className="btn" onClick={this.exportNow}>{t.exportBackup}</button>
         </div>
       </main>
     );

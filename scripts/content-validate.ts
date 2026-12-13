@@ -1,11 +1,12 @@
 /**
  * npm run content:validate
- * 校验 content/curated/*.json：Zod、唯一 ID、必需字段。有问题就列出并以退出码 1 结束。
+ * 校验 content/curated/*.json：Zod、唯一 ID、必需字段；以及 content/translations/en 的英文是否完整。
+ * 有问题就列出并以退出码 1 结束。
  */
-import { loadCurated, validateVocab } from './content-lib';
+import { loadCurated, loadTranslations, validateTranslations, validateVocab } from './content-lib';
 
 const vocab = loadCurated();
-const problems = validateVocab(vocab);
+const problems = [...validateVocab(vocab), ...validateTranslations(vocab.senses, loadTranslations())];
 if (problems.length > 0) {
   for (const p of problems) console.error(`✘ ${p}`);
   console.error(`共 ${problems.length} 个问题`);

@@ -11,3 +11,5 @@
 .forecast { background: var(--good); }
 .counts { text-align: right; color: var(--muted); }
 .legend { display: flex; gap: 12px; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }

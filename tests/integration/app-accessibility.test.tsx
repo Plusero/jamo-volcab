@@ -80,3 +80,23 @@ it('词库仍在加载时就应用保存的主题，其他标签页的更改也�
   await waitFor(() => expect(document.documentElement.dataset.theme).toBeUndefined());
   expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
 });
+
+it('未保存设置的老用户继续使用中文，切换语言复用词库并保留键盘焦点', async () => {
+  await db.settings.clear();
+  await db.notes.put({ senseId: 'fiets-1', text: 'fiets', starred: true });
+  vi.mocked(fetch).mockResolvedValueOnce({ ok: true, json: async () => vocab } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => ({
+      version: 'test', language: 'en', senses: { 'fiets-1': { gloss: 'bicycle', examples: ['I have a bike.'] } },
+    }) } as Response);
+  render(<App />);
+  fireEvent.click(await screen.findByRole('link', { name: '设置' }));
+  const english = await screen.findByRole('radio', { name: 'English' });
+  english.focus();
+  fireEvent.click(english);
+  await screen.findByRole('heading', { name: 'Settings' });
+  expect(english).toHaveFocus();
+  expect((await db.settings.get('main'))?.language).toBe('en');
+  fireEvent.click(screen.getByRole('link', { name: 'Words' }));
+  expect(await screen.findByText('bicycle')).toBeVisible();
+  expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toEqual(['/vocabulary/vocab.json', '/vocabulary/vocab-en.json']);
+});

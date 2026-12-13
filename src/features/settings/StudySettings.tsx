@@ -32,18 +32,18 @@ function isTimeZone(value: string): boolean {
 }
 
 export function StudySettings() {
-  const { settings, updateSettings } = useApp();
+  const { settings, updateSettings, t } = useApp();
   const [tz, setTz] = useState(settings.timeZone);
   const [tzInvalid, setTzInvalid] = useState(false);
   const tzErrorId = useId();
 
   return (
     <section className="card">
-      <h2>学习</h2>
-      <NumberField label="每日目标" value={settings.dailyTarget} onSave={(dailyTarget) => updateSettings({ dailyTarget })} />
-      <NumberField label="新词上限" value={settings.newLimit} onSave={(newLimit) => updateSettings({ newLimit })} />
+      <h2>{t.settings.study}</h2>
+      <NumberField label={t.settings.dailyTarget} value={settings.dailyTarget} onSave={(dailyTarget) => updateSettings({ dailyTarget })} />
+      <NumberField label={t.settings.newLimit} value={settings.newLimit} onSave={(newLimit) => updateSettings({ newLimit })} />
       <label className={styles.field}>
-        <span>时区</span>
+        <span>{t.settings.timeZone}</span>
         <input
           type="text" value={tz} autoCapitalize="off" autoCorrect="off" spellCheck={false}
           aria-invalid={tzInvalid} aria-describedby={tzInvalid ? tzErrorId : undefined}
@@ -64,10 +64,10 @@ export function StudySettings() {
         />
       </label>
       <p id={tzErrorId} className={styles.error} aria-live="polite">
-        {tzInvalid ? '无效时区。请输入 Europe/Amsterdam 或 UTC 等有效时区。' : ''}
+        {tzInvalid ? t.settings.timeZoneInvalid : ''}
       </p>
       <label className={styles.field}>
-        <span>启用「轻松」按钮</span>
+        <span>{t.settings.easyButton}</span>
         <input
           className={styles.check} type="checkbox" checked={settings.easyButton}
           onChange={(e) => updateSettings({ easyButton: e.target.checked })}

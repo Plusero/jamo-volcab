@@ -17,6 +17,8 @@
           for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.media = meta.dataset.scheme === theme ? 'all' : 'not all';
         }
         if (localStorage.getItem('dutch-vocab-palette') === 'colorblind') document.documentElement.dataset.palette = 'colorblind';
+        const language = localStorage.getItem('dutch-vocab-language');
+        if (language) document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
       } catch { /* localStorage 不可用时跟随系统，应用启动后读取 IndexedDB 设置。 */ }
     </script>
     <!-- 在线发音：Google translate_tts 收到非 Google 站点的 Referer 会返回 404。<audio> 没有 referrerpolicy 属性，只能用页面级策略：跨域请求不带 Referer，同源请求不变。 -->

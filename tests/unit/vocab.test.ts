@@ -40,3 +40,25 @@ it('先按等级筛选再分页，返回该等级的正确总数', () => {
   expect(result.total).toBe(10);
   expect(result.rows.map((r) => r.sense.id)).toEqual(['s-53', 's-54']);
 });
+
+it('英文释义覆盖中文的释义、例句译文和搭配；搜索匹配当前语言；缺英文时退回中文', () => {
+  const vocab: Vocab = {
+    version: 'test',
+    lexemes: [{ id: 'a', lemma: 'fiets', pos: 'noun' }, { id: 'b', lemma: 'boek', pos: 'noun' }],
+    senses: [{ ...sense('a', 'A1'), zh: '自行车', collocations: ['op de fiets 骑车'] }, { ...sense('b', 'A1'), zh: '书' }],
+  };
+  const ix = indexVocab(vocab, {
+    version: 'test', language: 'en',
+    senses: { a: { gloss: 'bicycle', examples: ['An example.'], collocations: ['op de fiets by bike'] } },
+  });
+  expect(ix.language).toBe('en');
+  expect(ix.meaning(vocab.senses[0])).toEqual({
+    gloss: 'bicycle',
+    examples: [{ nl: 'Een voorbeeld.', translation: 'An example.' }],
+    collocations: ['op de fiets by bike'],
+  });
+  expect(ix.meaning(vocab.senses[1]).gloss).toBe('书');
+  expect(searchSenses(ix, { q: 'BICYCLE' }).rows.map((r) => r.sense.id)).toEqual(['a']);
+  expect(searchSenses(ix, { q: '自行车' }).total).toBe(0);
+  expect(searchSenses(indexVocab(vocab), { q: '自行车' }).rows.map((r) => r.sense.id)).toEqual(['a']);
+});

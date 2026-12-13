@@ -11,7 +11,7 @@ const FORECAST_DAYS = 7;
 const shortDay = (key: string) => key.slice(5);
 
 export function StatisticsPage() {
-  const { db, settings } = useApp();
+  const { db, settings, t } = useApp();
   const { timeZone, dayBoundaryHour } = settings;
   const load = useCallback(async () => ({
     cards: await db.cards.toArray(),
@@ -20,7 +20,7 @@ export function StatisticsPage() {
   const [data] = useAsync(load);
   if (!data) return null;
   const { cards, logs } = data;
-  if (logs.length === 0 && cards.length === 0) return <div className={styles.page}><h1>统计</h1><p className="muted">还没有学习记录</p></div>;
+  if (logs.length === 0 && cards.length === 0) return <div className={styles.page}><h1>{t.stats.title}</h1><p className="muted">{t.stats.empty}</p></div>;
 
   const dayOf = (ms: number) => learningDayKey(ms, timeZone, dayBoundaryHour);
   const today = dayOf(Date.now());
@@ -51,16 +51,20 @@ export function StatisticsPage() {
 
   return (
     <div className={styles.page}>
-      <h1>统计</h1>
+      <h1>{t.stats.title}</h1>
       <section className={`card ${styles.totals}`}>
-        <div><div className={styles.num}>{active.length}</div><div className="muted">学习中</div></div>
-        <div><div className={styles.num}>{cards.length - active.length}</div><div className="muted">已暂停</div></div>
-        <div><div className={styles.num}>{logs.length}</div><div className="muted">总复习</div></div>
+        <div><div className={styles.num}>{active.length}</div><div className="muted">{t.stats.learning}</div></div>
+        <div><div className={styles.num}>{cards.length - active.length}</div><div className="muted">{t.stats.suspended}</div></div>
+        <div><div className={styles.num}>{logs.length}</div><div className="muted">{t.stats.totalReviews}</div></div>
       </section>
 
       <section className="card">
-        <h2>最近 {HISTORY_DAYS} 天</h2>
-        <div className={styles.legend}><span>橙：新词</span><span>蓝：复习</span></div>
+        <h2>{t.stats.lastDays(HISTORY_DAYS)}</h2>
+        {/* 图例用色块而不是颜色名：两套配色下颜色不同 */}
+        <div className={styles.legend}>
+          <span><span className={`${styles.swatch} ${styles.fresh}`} aria-hidden="true" />{t.stats.legendNew}</span>
+          <span><span className={`${styles.swatch} ${styles.reviews}`} aria-hidden="true" />{t.stats.legendReviews}</span>
+        </div>
         <ul className={styles.bars}>
           {history.map((d) => (
             <li key={d.key} className={styles.bar}>
@@ -76,11 +80,11 @@ export function StatisticsPage() {
       </section>
 
       <section className="card">
-        <h2>未来 {FORECAST_DAYS} 天到期</h2>
+        <h2>{t.stats.dueNext(FORECAST_DAYS)}</h2>
         <ul className={styles.bars}>
           {forecast.map((f, i) => (
             <li key={f.key} className={styles.bar}>
-              <span>{i === 0 ? '今天' : shortDay(f.key)}</span>
+              <span>{i === 0 ? t.stats.today : shortDay(f.key)}</span>
               <span className={styles.track}>
                 <span className={styles.forecast} style={{ width: `${(f.count / maxForecast) * 100}%` }} />
               </span>

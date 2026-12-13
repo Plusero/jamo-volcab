@@ -1,6 +1,10 @@
 # Dutch Vocab 荷兰语背单词
 
-给中文母语者用的荷兰语背单词网页：先回忆、再揭晓、按记忆情况评分，FSRS 自动安排复习。学习记录只保存在你自己的浏览器里，没有账号，也没有服务器。
+用中文或英文学习荷兰语的背单词网页：先回忆、再揭晓、按记忆情况评分，FSRS 自动安排复习。学习记录只保存在你自己的浏览器里，没有账号，也没有服务器。
+
+新用户按浏览器偏好选择中文或英文。可在「设置 → 语言 / Language」切换，学习进度和备注不变。
+
+**Learning Dutch in English?** Choose **English** under **Settings (设置) → Language (语言)**. You can search in Dutch or English, reveal English meanings and example translations, and switch languages without losing progress or notes.
 
 - 线上地址：`https://plusero.github.io/jamo-volcab/`（部署后可用，见「部署」）
 - 词库：覆盖 NT2Lex 的 A1–C1 完整参考清单；中文释义和例句为草稿，当前数量及审校状态见 [docs/PROGRESS.md](docs/PROGRESS.md)
@@ -46,7 +50,7 @@ CEFR 等级使用 NT2Lex 中首次出现的等级，在学习卡片的词性旁�
 揭晓答案后、以及词条详情页里都有查词按钮：
 
 - **Google 翻译**：查这个词，或者翻译例句。
-- **DeepL 翻译**：选择「DeepL 单词」或「DeepL 例句」，打开带有原文的荷兰语 → 中文翻译页面。
+- **DeepL 翻译**：选择「DeepL 单词」或「DeepL 例句」，打开带有原文的翻译页面，目标语言跟随界面设置。
 - **问 ChatGPT / Claude**：点击图标，通过带有提问的链接打开聊天页面，自动带入当前词条和荷兰语例句。
 - **问 Gemini / 千问 / 豆包**：点击图标会复制包含当前词条和例句的提问并打开对应网页，需在输入框中手动粘贴；按钮会明确标注「需粘贴」。
 - **Van Dale（需登录）**：Van Dale 的免费在线词典已经停止服务，这个按钮打开的是需要订阅的 Van Dale Online。进入后输入词条搜索。
@@ -136,7 +140,7 @@ CEFR 等级使用 NT2Lex 中首次出现的等级，在学习卡片的词性旁�
 
 ```bash
 npm ci                    # 安装依赖
-npm run content:build     # 生成 public/vocabulary/vocab.json（第一次运行前必须执行）
+npm run content:build     # 生成 vocab.json 和 vocab-en.json（第一次运行前必须执行）
 npm run dev               # 开发服务器 → http://localhost:5173/dutch-vocab/
 
 npm run typecheck         # 类型检查
@@ -151,7 +155,7 @@ npx playwright test --project=desktop-chrome   # E2E：学习 → 刷新 → 导
 
 ## 词库维护（维护者）
 
-词库源文件在 `content/curated/*.json`，构建时合并成 `public/vocabulary/vocab.json`。
+词库源文件在 `content/curated/*.json`，构建时合并成 `public/vocabulary/vocab.json`。英文释义在 `content/translations/en/*.json`（与 curated 同名，按 sense ID 索引），构建成 `public/vocabulary/vocab-en.json`，应用仅在选择英文时解析英文词库。离线缓存包含两份文件。
 
 ### 继续编写下一批
 
@@ -163,12 +167,14 @@ npm run content:batches -- 6000   # 按词频取前 6000 项，把还没做的�
 npm run content:validate          # 结构和必需字段检查
 npm run content:coverage          # 生成 content/coverage/coverage-report.md 和 missing-items.csv
 npm run content:coverage -- --all --strict # A1–C1 全量覆盖与账本检查
-npm run content:build             # 生成 vocab.json（新词顺序按词频自动排序）
+npm run content:build             # 生成 vocab.json 和 vocab-en.json（新词顺序按词频自动排序）
 ```
+
+新增或修改词义后，要同时补上或更新 `content/translations/en/` 里对应的英文：`gloss`（释义）、`examples`（与中文例句一一对应的英文译文）、`collocations`（有搭配时，保留荷兰语部分，后面换成英文）。缺少英文、条数不一致或残留中文时，`content:validate` 和 `content:build` 都会报错。
 
 ### 人工审核与修改
 
-- 审核过的词义，把 `review` 从 `"draft"` 改成 `"reviewed"`。
+- 审核过的词义，把 `review` 从 `"draft"` 改成 `"reviewed"`。`review` 只记录中文的审校状态；英文释义与例句译文由 AI 根据荷兰语词条和例句生成，同样是未经人工审校的草稿。
 - 可以随时修改释义、例句和词形，学习进度不受影响。
 - **不要改 `id`**，也**不要删除已发布的词义**。学习记录是按词义 ID 关联的。不想要的词义，加上 `"retired": true`。
 - 要在参考清单之外加词，放在 `content/curated/extra.json` 里，不计入覆盖率。
@@ -186,8 +192,9 @@ src/domain/        纯 TS：类型、学习日、调度（ts-fsrs）、每日计
 src/application/   学习、备份、词库、备注、设置
 src/data/db.ts     IndexedDB（Dexie）：cards、reviewLogs、dayPlans、notes、settings
 src/features/      各页面
+src/i18n/          界面文案（中文、英文）
 src/platform/      查词链接、语音、文件分享
-content/           词库源文件、参考清单、覆盖账本
+content/           词库源文件、英文释义、参考清单、覆盖账本
 scripts/           词库脚本（fetch / normalize / batches / validate / coverage / build）
 tests/             unit、integration、e2e
 docs/              实施计划、进度、内容来源

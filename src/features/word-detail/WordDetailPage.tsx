@@ -12,7 +12,7 @@ import styles from './WordDetailPage.module.css';
 
 export function WordDetailPage() {
   const { senseId } = useParams();
-  const { vocab } = useApp();
+  const { vocab, t } = useApp();
   const sense = senseId ? vocab.senseById.get(senseId) : undefined;
   const lexeme = sense && vocab.lexemeById.get(sense.lexemeId);
   const siblings = useMemo(
@@ -20,19 +20,19 @@ export function WordDetailPage() {
     [vocab, lexeme],
   );
 
-  if (!sense || !lexeme) return <h1>未找到</h1>;
+  if (!sense || !lexeme) return <h1>{t.common.notFound}</h1>;
   const vf = lexeme.verbForms;
 
   return (
     <div className={styles.page}>
-      <Link to="/library" className={styles.back}>← 词库</Link>
+      <Link to="/library" className={styles.back}>{t.detail.back}</Link>
       <header>
         <h1 className={styles.title} lang="nl">{lexeme.article ? `${lexeme.article} ` : ''}{lexeme.lemma}</h1>
         <CefrBadge assessment={lexeme.cefr} />
         <p className={styles.forms}>
-          {posLabel(lexeme.pos)}
-          {lexeme.plural && <> · 复数 <span lang="nl">{lexeme.plural}</span></>}
-          {vf && <> · <span lang="nl">{vf.past} / {vf.pastParticiple}（{vf.aux}）</span></>}
+          {posLabel(lexeme.pos, t)}
+          {lexeme.plural && <> · {t.word.plural} <span lang="nl">{lexeme.plural}</span></>}
+          {vf && <> · <span lang="nl">{vf.past} / {vf.pastParticiple} ({vf.aux})</span></>}
         </p>
         <TextbookFrequency rank={lexeme.textbookFrequencyRank} />
       </header>

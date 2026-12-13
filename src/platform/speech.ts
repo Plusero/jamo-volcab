@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { playOnlineSpeech, stopOnlineSpeech } from './online-speech';
+import type { Messages } from '../i18n/messages';
+import { playOnlineSpeech, stopOnlineSpeech, type OnlineSpeechError } from './online-speech';
 
 type SpeechErrorCode = SpeechSynthesisErrorCode | 'start-timeout' | 'ended-before-start';
 type SpeechState = 'started' | 'ended';
@@ -86,7 +87,10 @@ export function speak(text: string, voice: SpeechSynthesisVoice | null, rate: 'n
 }
 
 /** 设备语音为默认方式；在线发音由用户手动选择，不自动切换服务。 */
-export function useSpeak(mode: 'online' | 'system' = 'system') {
+export function useSpeak(mode: 'online' | 'system', t: Messages['speech']) {
+  const onlineError: Record<OnlineSpeechError, string> = {
+    'load-failed': t.onlineLoadFailed, blocked: t.onlineBlocked, 'play-failed': t.onlinePlayFailed,
+  };
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
   const stopPlayback = useRef<(() => void) | null>(null);
@@ -102,24 +106,24 @@ export function useSpeak(mode: 'online' | 'system' = 'system') {
         activeSpeech.dispose();
         window.speechSynthesis.cancel();
       }
-      setStatus('正在获取在线发音…');
-      stopPlayback.current = playOnlineSpeech(text, rate, (message) => {
+      setStatus(t.fetchingOnline);
+      stopPlayback.current = playOnlineSpeech(text, rate, (code) => {
         setStatus('');
-        setError(message);
-      }, (state) => setStatus(state === 'playing' ? '正在播放…' : '播放结束。'));
+        setError(onlineError[code]);
+      }, (state) => setStatus(state === 'playing' ? t.playing : t.ended));
       return;
     }
-    setStatus('正在请求朗读…');
+    setStatus(t.requesting);
     stopPlayback.current = speak(text, voice, rate, (code) => {
       setStatus('');
       if (code === 'start-timeout') {
-        setError('浏览器在 8 秒内没有开始朗读（start-timeout）。可在网站「设置 → 发音」中选择其他荷兰语语音试听。');
+        setError(t.startTimeout);
       } else if (code === 'ended-before-start') {
-        setError('浏览器只报告结束，未报告开始（ended-before-start）。可在网站「设置 → 发音」中选择其他荷兰语语音试听。');
+        setError(t.endedBeforeStart);
       } else {
-        setError(`朗读失败（${code}）。请检查系统荷兰语语音和音频输出。`);
+        setError(t.failed(code));
       }
-    }, (state) => setStatus(state === 'started' ? '浏览器报告已开始朗读。' : '浏览器已依次报告开始和结束；这不能确认实际有声音。'));
+    }, (state) => setStatus(state === 'started' ? t.started : t.startedAndEnded));
   }
   return { play, error, status };
 }

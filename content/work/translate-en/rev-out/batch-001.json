@@ -1,0 +1,497 @@
+{
+  "s-de-article-1": {
+    "gloss": "the (definite article for de-words and all plurals)",
+    "collocations": ["de man the man", "de kinderen the children"]
+  },
+  "s-een-article-1": {
+    "gloss": "a; an (indefinite article, used with de-words and het-words, singular only)"
+  },
+  "s-hij-pronoun-1": {
+    "gloss": "he; (informal) it, for de-words"
+  },
+  "s-ik-pronoun-1": {
+    "gloss": "I (first person singular subject)",
+    "collocations": ["ik denk dat … I think that …", "ik weet het niet I don't know"]
+  },
+  "s-het-article-1": {
+    "gloss": "the (definite article for singular neuter nouns, including diminutives)",
+    "collocations": ["het meisje the girl"]
+  },
+  "s-van-preposition-1": {
+    "gloss": "of (showing belonging or relation)",
+    "collocations": ["een vriend van mij a friend of mine", "een stuk van de taart a piece of the cake"]
+  },
+  "s-van-preposition-2": {
+    "gloss": "from (coming from a person or source); made of (indicating material)",
+    "collocations": ["van … tot … from … to …", "houden van to love"]
+  },
+  "s-ze-pronoun-1": {
+    "gloss": "she; her; (for de-words) it"
+  },
+  "s-ze-pronoun-2": {
+    "gloss": "they; them"
+  },
+  "s-je-pronoun-1": {
+    "gloss": "you (informal, subject or object)",
+    "collocations": ["Hoe heet je? What is your name?"]
+  },
+  "s-je-pronoun-2": {
+    "gloss": "your (informal, possessive, used before a noun)"
+  },
+  "s-je-pronoun-3": {
+    "gloss": "one; you (people in general)"
+  },
+  "s-niet-adverb-1": {
+    "gloss": "not (negates a verb, adjective or whole sentence)",
+    "collocations": ["niet meer no longer; not any more", "niet alleen … maar ook … not only … but also …", "nog niet not yet"]
+  },
+  "s-het-pronoun-1": {
+    "gloss": "it (for het-words, or for a previously mentioned thing or matter)"
+  },
+  "s-het-pronoun-2": {
+    "gloss": "it (dummy subject, for weather, time and situations)",
+    "collocations": ["het is koud it is cold", "het gaat goed things are going well"]
+  },
+  "s-dat-pronoun-1": {
+    "gloss": "that (demonstrative, far away; used alone or before a het-noun)",
+    "collocations": ["dat is alles that's all"]
+  },
+  "s-dat-pronoun-2": {
+    "gloss": "that; which (relative pronoun, for het-words and for things like iets or alles)"
+  },
+  "s-die-pronoun-1": {
+    "gloss": "that; those (demonstrative, for de-words and plurals)"
+  },
+  "s-die-pronoun-2": {
+    "gloss": "who; which; that (relative pronoun, for de-words and plurals)"
+  },
+  "s-zijn-pronoun-1": {
+    "gloss": "his; its (possessive, used before a noun; same spelling as the verb zijn)"
+  },
+  "s-dat-conjunction-1": {
+    "gloss": "that (introduces a clause; the finite verb goes to the end)",
+    "collocations": ["ik weet dat … I know that …", "het is jammer dat … it is a pity that …"]
+  },
+  "s-te-preposition-1": {
+    "gloss": "to (infinitive marker, placed before the verb; in separable verbs it goes between the parts)",
+    "collocations": ["om … te + infinitive in order to …", "proberen te to try to", "beginnen te to begin to"]
+  },
+  "s-te-preposition-2": {
+    "gloss": "too (with an adjective or adverb)",
+    "collocations": ["te veel too much", "te laat too late"]
+  },
+  "s-er-pronoun-1": {
+    "gloss": "there (as in “there is” or “there are”)",
+    "collocations": ["er is / er zijn there is / there are"]
+  },
+  "s-er-pronoun-2": {
+    "gloss": "there (refers back to a place already mentioned)"
+  },
+  "s-er-pronoun-3": {
+    "gloss": "of them; some (replaces a noun after a number or quantity word)"
+  },
+  "s-voor-preposition-1": {
+    "gloss": "for (intended for; on behalf of; working for)",
+    "collocations": ["voor het eerst for the first time", "bedankt voor … thank you for …"]
+  },
+  "s-voor-preposition-2": {
+    "gloss": "before (in time); in front of (in place)",
+    "collocations": ["voor het eten before the meal"]
+  },
+  "s-haar-pronoun-1": {
+    "gloss": "her (possessive, used before a noun)"
+  },
+  "s-haar-pronoun-2": {
+    "gloss": "her (object form; the unstressed form is ze)"
+  },
+  "s-veel-pronoun-1": {
+    "gloss": "many; much; a lot of (before uncountable or plural nouns)",
+    "collocations": ["heel veel a lot", "te veel too much", "veel plezier have a lot of fun"]
+  },
+  "s-aan-preposition-1": {
+    "gloss": "to (introduces the recipient of something)",
+    "collocations": ["denken aan to think of; to think about", "vragen aan to ask (someone)"]
+  },
+  "s-aan-preposition-2": {
+    "gloss": "on; at; against (attached to or next to something)",
+    "collocations": ["aan tafel at the table", "aan het werk zijn to be working"]
+  },
+  "s-dan-adverb-1": {
+    "gloss": "then; in that case; next",
+    "collocations": ["tot dan until then", "wat dan? so what?"]
+  },
+  "s-om-preposition-1": {
+    "gloss": "at (used with clock times)",
+    "collocations": ["om half drie at half past two"]
+  },
+  "s-om-preposition-2": {
+    "gloss": "in order to; so as to (used with te + infinitive)"
+  },
+  "s-om-preposition-3": {
+    "gloss": "around; round (surrounding, or on the other side of)",
+    "collocations": ["om de hoek around the corner"]
+  },
+  "s-wat-pronoun-1": {
+    "gloss": "what (used in questions)",
+    "collocations": ["wat voor … what kind of …", "wat is er? what's wrong?"]
+  },
+  "s-wat-pronoun-2": {
+    "gloss": "what; that which (relative pronoun, after alles, iets or niets)"
+  },
+  "s-wat-pronoun-3": {
+    "gloss": "what a; how (in exclamations)"
+  },
+  "s-we-pronoun-1": {
+    "gloss": "we (unstressed subject form)"
+  },
+  "s-zullen-verb-1": {
+    "gloss": "will; shall (for the future and predictions, followed by an infinitive; past form zou means would)",
+    "collocations": ["ik zal het doen I'll do it", "dat zou fijn zijn that would be nice"]
+  },
+  "s-zullen-verb-2": {
+    "gloss": "shall (in suggestions and offers: Shall we …? Shall I …?)"
+  },
+  "s-u-pronoun-1": {
+    "gloss": "you (formal, singular or plural)"
+  },
+  "s-mijn-pronoun-1": {
+    "gloss": "my (possessive, used before a noun)"
+  },
+  "s-worden-verb-1": {
+    "gloss": "to become; to get (followed by an adjective or noun)",
+    "collocations": ["boos worden to get angry", "oud worden to grow old"]
+  },
+  "s-worden-verb-2": {
+    "gloss": "be (forms the passive with a past participle; past tense werd)"
+  },
+  "s-uit-preposition-1": {
+    "gloss": "out of; from (leaving or coming from a place)",
+    "collocations": ["uit elkaar apart; separated", "uit het raam kijken to look out of the window"]
+  },
+  "s-hem-pronoun-1": {
+    "gloss": "him; it (object form; also for de-words)"
+  },
+  "s-nog-adverb-1": {
+    "gloss": "still; yet",
+    "collocations": ["nog niet not yet", "nog steeds still", "nog een keer once more"]
+  },
+  "s-nog-adverb-2": {
+    "gloss": "more; another (adds to a quantity; often used with een or meer)"
+  },
+  "s-zo-adverb-1": {
+    "gloss": "so; like this; this way (also modifies adjectives and adverbs)",
+    "collocations": ["zo snel mogelijk as quickly as possible", "zo … als … as … as …", "zo meteen in a moment"]
+  },
+  "s-wel-adverb-1": {
+    "gloss": "indeed; certainly; (in contrast with niet) yes, it or he or she does",
+    "collocations": ["wel eens sometimes", "dat klopt wel that's quite true"]
+  },
+  "s-of-conjunction-1": {
+    "gloss": "or (joins alternatives)"
+  },
+  "s-of-conjunction-2": {
+    "gloss": "whether; if (introduces an indirect question; the finite verb goes to the end)"
+  },
+  "s-over-preposition-1": {
+    "gloss": "about (on the subject of)",
+    "collocations": ["praten over to talk about", "nadenken over to think about"]
+  },
+  "s-over-preposition-2": {
+    "gloss": "in (after a period of time from now)",
+    "collocations": ["over een week in a week"]
+  },
+  "s-over-preposition-3": {
+    "gloss": "over; across; above (movement over or across something)"
+  },
+  "s-heel-adjective-1": {
+    "gloss": "very; really (intensifies an adjective or adverb)",
+    "collocations": ["heel erg very much; really", "heel veel a lot"]
+  },
+  "s-heel-adjective-2": {
+    "gloss": "whole; entire (before a noun, where it becomes hele)",
+    "collocations": ["de hele dag the whole day", "het hele jaar the whole year"]
+  },
+  "s-daar-pronoun-1": {
+    "gloss": "there (in that place, at a distance)",
+    "collocations": ["daar is/zijn … there is/are …"]
+  },
+  "s-mens-noun-1": {
+    "gloss": "person; human being; people",
+    "collocations": ["de mensen the people", "jonge mensen young people"]
+  },
+  "s-geen-pronoun-1": {
+    "gloss": "no; not any; not a (before a noun)",
+    "collocations": ["geen idee no idea", "geen zin hebben not to be in the mood", "geen enkele not a single"]
+  },
+  "s-lopen-verb-1": {
+    "gloss": "to walk; to go on foot (takes zijn when going somewhere, hebben when only walking)",
+    "collocations": ["naar school lopen to walk to school"]
+  },
+  "s-door-preposition-1": {
+    "gloss": "through; past (movement through a place)",
+    "collocations": ["door de week during the week"]
+  },
+  "s-door-preposition-2": {
+    "gloss": "by (introduces the doer of an action in a passive sentence)"
+  },
+  "s-weer-adverb-1": {
+    "gloss": "again; back (once more)",
+    "collocations": ["weer eens once again", "tot weer! see you again!"]
+  },
+  "s-al-adverb-1": {
+    "gloss": "already; (with a period of time) for",
+    "collocations": ["al lang for a long time already", "nog niet … maar al … not yet … but already …"]
+  },
+  "s-zich-pronoun-1": {
+    "gloss": "himself; herself; itself; themselves (third-person reflexive)",
+    "collocations": ["zich voelen to feel", "zich haasten to hurry", "zich herinneren to remember"]
+  },
+  "s-ander-adjective-1": {
+    "gloss": "other; different (before a noun the form is andere)",
+    "collocations": ["iets anders something else", "met andere woorden in other words", "de ene … de andere … one … the other …"]
+  },
+  "s-hier-pronoun-1": {
+    "gloss": "here (in this place; nearby)",
+    "collocations": ["hier en daar here and there", "hier is/zijn … here is/are …"]
+  },
+  "s-dit-pronoun-1": {
+    "gloss": "this (demonstrative, near; used alone or before a het-noun)",
+    "collocations": ["dit is … this is …"]
+  },
+  "s-me-pronoun-1": {
+    "gloss": "me (unstressed object form); myself (reflexive)",
+    "collocations": ["zich voelen to feel"]
+  },
+  "s-ja-interjection-1": {
+    "gloss": "yes",
+    "collocations": ["ja hoor yes, of course"]
+  },
+  "s-maar-adverb-1": {
+    "gloss": "only; just (stresses that an amount or time is small)",
+    "collocations": ["maar één only one"]
+  },
+  "s-ons-pronoun-1": {
+    "gloss": "us; ourselves (object or reflexive form)"
+  },
+  "s-ons-pronoun-2": {
+    "gloss": "our (possessive, used before a noun; onze before de-words and plurals)"
+  },
+  "s-hun-pronoun-1": {
+    "gloss": "their (possessive, used before a noun)"
+  },
+  "s-hoe-adverb-1": {
+    "gloss": "how (question word)",
+    "collocations": ["hoe laat what time", "hoe lang how long", "hoe gaat het? how are you?", "hoe vaak how often"]
+  },
+  "s-een-numeral-1": {
+    "gloss": "one (the number; written één to stress the quantity)",
+    "collocations": ["één keer once; one time", "één voor één one by one"]
+  },
+  "s-tegen-preposition-1": {
+    "gloss": "to (speaking or saying something to someone)",
+    "collocations": ["tegen iemand zeggen to say to someone", "aardig tegen … nice to …"]
+  },
+  "s-tegen-preposition-2": {
+    "gloss": "against (opposed to; leaning on or touching)",
+    "collocations": ["tegen de muur aan against the wall", "tegen zijn to be against"]
+  },
+  "s-krijgen-verb-1": {
+    "gloss": "to get; to receive; to have (something given or coming to one)",
+    "collocations": ["honger krijgen to get hungry", "een cadeau krijgen to get a present"]
+  },
+  "s-twee-numeral-1": {
+    "gloss": "two"
+  },
+  "s-mij-pronoun-1": {
+    "gloss": "me (object, stressed form; used after prepositions)",
+    "collocations": ["van mij mine", "met mij gaat het goed I'm fine"]
+  },
+  "s-even-adverb-1": {
+    "gloss": "for a moment; just (for a short while, or softens a request)",
+    "collocations": ["even wachten to wait a moment", "even later a little later"]
+  },
+  "s-even-adverb-2": {
+    "gloss": "just as; equally (used in comparisons with als)"
+  },
+  "s-koning-noun-1": {
+    "gloss": "king",
+    "collocations": ["de koning en de koningin the king and the queen"]
+  },
+  "s-al-pronoun-1": {
+    "gloss": "all; all the (before a noun with het, de or a demonstrative)",
+    "collocations": ["al het/dat/die … all the …", "alle mensen all people"]
+  },
+  "s-alleen-adverb-1": {
+    "gloss": "alone; by oneself",
+    "collocations": ["helemaal alleen all alone"]
+  },
+  "s-alleen-adverb-2": {
+    "gloss": "only; just",
+    "collocations": ["niet alleen … maar ook … not only … but also …"]
+  },
+  "s-waar-pronoun-1": {
+    "gloss": "where (in questions, and as a relative word: the place where)",
+    "collocations": ["waar vandaan where from", "waar naartoe where to"]
+  },
+  "s-weg-adverb-1": {
+    "gloss": "gone; away; out (not here any more)",
+    "collocations": ["weg zijn to be out; to be gone", "weggaan to leave; to go away"]
+  },
+  "s-zij-pronoun-1": {
+    "gloss": "she (stressed subject form, used for emphasis or contrast)"
+  },
+  "s-zij-pronoun-2": {
+    "gloss": "they (stressed subject form, used for emphasis or contrast)"
+  },
+  "s-jij-pronoun-1": {
+    "gloss": "you (informal, stressed subject form, used for emphasis or contrast)",
+    "collocations": ["en jij? and you?"]
+  },
+  "s-nee-interjection-1": {
+    "gloss": "no",
+    "collocations": ["nee hoor no, not at all"]
+  },
+  "s-roepen-verb-1": {
+    "gloss": "to call; to shout",
+    "collocations": ["om hulp roepen to call for help", "iemand roepen to call someone"]
+  },
+  "s-lang-adjective-1": {
+    "gloss": "long; tall (for people); (as adverb) for a long time",
+    "collocations": ["hoe lang? how long?", "al lang for a long time already", "een lange dag a long day"]
+  },
+  "s-laat-adjective-1": {
+    "gloss": "late (of time, or not on time)",
+    "collocations": ["te laat komen to be late", "hoe laat is het? what time is it?", "later later"]
+  },
+  "s-na-preposition-1": {
+    "gloss": "after",
+    "collocations": ["na afloop afterwards", "kort na … shortly after …"]
+  },
+  "s-mee-preposition-1": {
+    "gloss": "along; with (taking or going with someone or something)",
+    "collocations": ["meegaan to go along", "meenemen to take along", "met … mee along with …"]
+  },
+  "s-echt-adjective-1": {
+    "gloss": "real; genuine; (as adverb) really; truly",
+    "collocations": ["echt waar? really?", "een echte vriend a real friend"]
+  },
+  "s-tot-preposition-1": {
+    "gloss": "until; to; up to (a time or place)",
+    "collocations": ["tot ziens goodbye", "tot nu toe so far", "van … tot … from … to …"]
+  },
+  "s-deze-pronoun-1": {
+    "gloss": "this; these (near; used with de-words and plurals)",
+    "collocations": ["deze week this week", "dit jaar this year"]
+  },
+  "s-geld-noun-1": {
+    "gloss": "money; currency",
+    "collocations": ["geld verdienen to earn money", "geld uitgeven to spend money", "geld sparen to save money"]
+  },
+  "s-erg-adjective-1": {
+    "gloss": "bad; awful (adjective); very; really (adverb)",
+    "collocations": ["niet erg it doesn't matter", "erg jammer a real shame"]
+  },
+  "s-snel-adjective-1": {
+    "gloss": "fast; quick; (as adverb) quickly",
+    "collocations": ["zo snel mogelijk as quickly as possible", "snel genoeg fast enough"]
+  },
+  "s-natuurlijk-adjective-1": {
+    "gloss": "of course; certainly (adverb); natural (adjective)",
+    "collocations": ["natuurlijk niet of course not", "een natuurlijke reactie a natural reaction"]
+  },
+  "s-hand-noun-1": {
+    "gloss": "hand",
+    "collocations": ["een hand geven to shake hands", "handen wassen to wash one's hands"]
+  },
+  "s-terug-adverb-1": {
+    "gloss": "back (returning to a place, or giving something back)",
+    "collocations": ["terugkomen to come back", "terugbrengen to bring back; to return", "heen en terug there and back"]
+  },
+  "s-dus-adverb-1": {
+    "gloss": "so; therefore (followed by normal word order)"
+  },
+  "s-toen-adverb-1": {
+    "gloss": "then; at that time (adverb); when (conjunction, about the past)",
+    "collocations": ["toen en nu then and now"]
+  },
+  "s-dan-conjunction-1": {
+    "gloss": "than (after a comparative)",
+    "collocations": ["meer dan more than", "minder dan less than", "anders dan other than"]
+  },
+  "s-wie-pronoun-1": {
+    "gloss": "who; whom (question word for people)",
+    "collocations": ["van wie whose", "wie anders? who else?"]
+  },
+  "s-kennen-verb-1": {
+    "gloss": "to know; to be familiar with (people, places and things)",
+    "collocations": ["elkaar kennen to know each other", "goed kennen to know well"]
+  },
+  "s-pakken-verb-1": {
+    "gloss": "to take; to grab; to catch (a means of transport)",
+    "collocations": ["de bus pakken to catch the bus", "iets pakken to grab something", "inpakken to pack"]
+  },
+  "s-uw-pronoun-1": {
+    "gloss": "your (formal, possessive, used before a noun)"
+  },
+  "s-binnen-preposition-1": {
+    "gloss": "within; in less than (a period of time or a range)",
+    "collocations": ["binnen een week within a week"]
+  },
+  "s-binnen-preposition-2": {
+    "gloss": "inside; indoors (adverb)",
+    "collocations": ["binnenkomen to come in", "naar binnen gaan to go in"]
+  },
+  "s-meisje-noun-1": {
+    "gloss": "girl (young female)"
+  },
+  "s-net-adverb-1": {
+    "gloss": "just; a moment ago (just now)",
+    "collocations": ["net niet only just not"]
+  },
+  "s-net-adverb-2": {
+    "gloss": "just; exactly (just in time, just right)",
+    "collocations": ["net als just like", "net genoeg just enough"]
+  },
+  "s-waarom-adverb-1": {
+    "gloss": "why",
+    "collocations": ["waarom niet? why not?"]
+  },
+  "s-wij-pronoun-1": {
+    "gloss": "we (stressed subject form, used for emphasis or contrast)"
+  },
+  "s-eens-adverb-1": {
+    "gloss": "just (softens a request or command)",
+    "collocations": ["luister eens just listen", "probeer het eens just try it"]
+  },
+  "s-eens-adverb-2": {
+    "gloss": "once; at some point (in the past)",
+    "collocations": ["wel eens sometimes", "een keer … eens once in a while"]
+  },
+  "s-eens-adverb-3": {
+    "gloss": "agreed; in agreement",
+    "collocations": ["het eens zijn met to agree with", "het eens worden to reach an agreement"]
+  },
+  "s-volgen-verb-1": {
+    "gloss": "to follow (walk or go after someone or something)",
+    "collocations": ["iemand volgen to follow someone", "op elkaar volgen to follow one another"]
+  },
+  "s-volgen-verb-2": {
+    "gloss": "to take (a course or class); to follow (news or events)",
+    "collocations": ["een cursus volgen to take a course", "het nieuws volgen to follow the news"]
+  },
+  "s-iedereen-pronoun-1": {
+    "gloss": "everyone; everybody",
+    "collocations": ["iedereen weet … everyone knows …"]
+  },
+  "s-drie-numeral-1": {
+    "gloss": "three"
+  },
+  "s-jong-adjective-1": {
+    "gloss": "young",
+    "collocations": ["jonge mensen young people", "jonger younger"]
+  },
+  "s-als-preposition-1": {
+    "gloss": "as (in the role of); like",
+    "collocations": ["als eerste first; as the first", "werken als … to work as …"]
+  }
+}

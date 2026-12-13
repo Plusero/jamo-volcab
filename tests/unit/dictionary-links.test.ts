@@ -24,10 +24,11 @@ it('DeepL 链接指定荷兰语到中文，保留特殊字符及换行', () => {
 });
 
 it('AI 提问包含词条和全部荷兰语语境，不带入现成的中文答案', () => {
-  const prompt = aiWordPrompt({ lemma: "'s ochtends", pos: 'phrase' }, [
+  const examples = [
     { nl: "'s Ochtends drink ik koffie.", zh: '这个中文答案不应复制' },
     { nl: 'Zij werkt alleen in de ochtend.', zh: '另一个中文答案' },
-  ]);
+  ];
+  const prompt = aiWordPrompt({ lemma: "'s ochtends", pos: 'phrase' }, examples);
   expect(prompt).toContain("'s ochtends");
   expect(prompt).toContain("1. 's Ochtends drink ik koffie.");
   expect(prompt).toContain('2. Zij werkt alleen in de ochtend.');

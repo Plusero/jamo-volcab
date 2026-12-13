@@ -4,7 +4,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Vocab } from '../src/domain/types';
+import { SenseTranslation, Vocab } from '../src/domain/types';
 import type { Lexeme, Sense } from '../src/domain/types';
 
 const CURATED_DIR = 'content/curated';
@@ -19,6 +19,36 @@ export function loadCurated(): { lexemes: Lexeme[]; senses: Sense[] } {
     senses.push(...part.senses);
   }
   return { lexemes, senses };
+}
+
+const TRANSLATIONS_DIR = 'content/translations/en';
+
+/** content/translations/en/*.json：与 curated 同名，按 sense id 给出英文释义、例句和搭配。 */
+export function loadTranslations(): Record<string, SenseTranslation> {
+  const all: Record<string, SenseTranslation> = {};
+  for (const f of readdirSync(TRANSLATIONS_DIR).filter((f) => f.endsWith('.json')).sort()) {
+    Object.assign(all, JSON.parse(readFileSync(join(TRANSLATIONS_DIR, f), 'utf8')) as Record<string, SenseTranslation>);
+  }
+  return all;
+}
+
+const CJK = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
+
+/** 英文必须覆盖每个词义，例句、搭配条数与中文一致，且不残留中文。 */
+export function validateTranslations(senses: Sense[], translations: Record<string, SenseTranslation>): string[] {
+  const problems: string[] = [];
+  const ids = new Set(senses.map((s) => s.id));
+  for (const id of Object.keys(translations)) if (!ids.has(id)) problems.push(`英文: 多余的 sense ID ${id}`);
+  for (const s of senses) {
+    const t = translations[s.id];
+    if (!t) { problems.push(`英文: ${s.id} 缺少翻译`); continue; }
+    const parsed = SenseTranslation.safeParse(t);
+    if (!parsed.success) { problems.push(`英文: ${s.id} 格式错误: ${parsed.error.issues[0]?.message}`); continue; }
+    if (t.examples.length !== s.examples.length) problems.push(`英文: ${s.id} 例句应为 ${s.examples.length} 条`);
+    if ((t.collocations?.length ?? 0) !== (s.collocations?.length ?? 0)) problems.push(`英文: ${s.id} 搭配应为 ${s.collocations?.length ?? 0} 条`);
+    if (CJK.test(JSON.stringify(t))) problems.push(`英文: ${s.id} 含中文字符`);
+  }
+  return problems;
 }
 
 const PLACEHOLDER = /TODO|TBD|待补/i;

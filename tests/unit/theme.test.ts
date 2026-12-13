@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { applyPalette, applyTheme, PALETTE_STORAGE_KEY, THEME_STORAGE_KEY } from '../../src/platform/theme';
+import { applyLanguage, applyPalette, applyTheme, pageLanguage, PALETTE_STORAGE_KEY, THEME_STORAGE_KEY } from '../../src/platform/theme';
 
 const html = readFileSync('index.html', 'utf8');
 const themeColorMedia = () => [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')]
@@ -62,4 +62,12 @@ it.each(['standard', undefined] as const)('切回标准配色（%s）时清除�
   bootstrap(document, localStorage);
   expect(localStorage.getItem(PALETTE_STORAGE_KEY)).toBeNull();
   expect(document.documentElement.dataset.palette).toBeUndefined();
+});
+
+it.each([['en', 'en'], ['zh', 'zh-CN']] as const)('HTML 启动脚本在应用加载前恢复界面语言 %s', (language, lang) => {
+  applyLanguage(language);
+  document.documentElement.lang = '';
+  bootstrap(document, localStorage);
+  expect(document.documentElement.lang).toBe(lang);
+  expect(pageLanguage()).toBe(language);
 });

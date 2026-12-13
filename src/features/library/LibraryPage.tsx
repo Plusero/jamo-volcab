@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../../app/AppContext';
 import { searchSenses } from '../../application/vocab';
 import { CEFR_LEVELS, type Card } from '../../domain/types';
-import { posLabel } from '../shared/word';
+import { posLabel, topicLabel } from '../shared/word';
 import { TextbookFrequency } from '../shared/TextbookFrequency';
 import { CefrBadge } from '../shared/CefrBadge';
 import styles from './LibraryPage.module.css';
@@ -11,18 +11,15 @@ import { useAsync } from '../../app/useAsync';
 
 const PAGE_SIZE = 50;
 type StateFilter = 'all' | 'new' | 'learning' | 'suspended';
-const STATE_OPTIONS: [StateFilter, string][] = [
-  ['all', '全部'], ['new', '未学'], ['learning', '学习中'], ['suspended', '已暂停'],
-];
+const STATE_OPTIONS: StateFilter[] = ['all', 'new', 'learning', 'suspended'];
 
 function stateOf(card: Card | undefined): Exclude<StateFilter, 'all'> {
   if (!card) return 'new';
   return card.suspended ? 'suspended' : 'learning';
 }
-const STATE_LABEL = { new: '未学', learning: '学习中', suspended: '已暂停' } as const;
 
 export function LibraryPage() {
-  const { db, vocab } = useApp();
+  const { db, vocab, t } = useApp();
   const [q, setQ] = useState('');
   const [pos, setPos] = useState('');
   const [topic, setTopic] = useState('');
@@ -38,8 +35,12 @@ export function LibraryPage() {
     const topicSet = new Set<string>();
     for (const l of vocab.lexemeById.values()) posSet.add(l.pos);
     for (const s of vocab.senseById.values()) s.topics.forEach((t) => topicSet.add(t));
-    return { posList: [...posSet].sort(), topicList: [...topicSet].sort() };
-  }, [vocab]);
+    const byLabel = (label: (x: string) => string) => (a: string, b: string) => label(a).localeCompare(label(b), t.locale);
+    return {
+      posList: [...posSet].sort(byLabel((p) => posLabel(p, t))),
+      topicList: [...topicSet].sort(byLabel((x) => topicLabel(x, t))),
+    };
+  }, [vocab, t]);
 
   const rows = useMemo(() => {
     if (!cards) return [];
@@ -57,44 +58,44 @@ export function LibraryPage() {
   return (
     <div>
       <div className={styles.header}>
-        <h1>词库</h1>
-        <div className="muted">共 {vocab.senseOrder.length} 个词义 · 已开始学习 {cards ? cards.size : '…'} 个</div>
+        <h1>{t.library.title}</h1>
+        <div className="muted">{t.library.summary(vocab.senseOrder.length, cards ? cards.size : '…')}</div>
       </div>
 
-      <search className={styles.filters} aria-label="词库筛选">
+      <search className={styles.filters} aria-label={t.library.filters}>
         <label>
-          搜索
+          {t.library.search}
           <input
-            type="search" placeholder="搜索荷兰语或中文"
+            type="search" placeholder={t.library.searchPlaceholder}
             value={q} onChange={(e) => reset(setQ)(e.target.value)}
           />
         </label>
         <div className={styles.selects}>
           <label>
-            CEFR 等级
+            {t.library.level}
             <select value={level} onChange={(e) => reset(setLevel)(e.target.value)}>
-              <option value="">全部等级</option>
+              <option value="">{t.library.allLevels}</option>
               {CEFR_LEVELS.map((l) => <option key={l} value={l}>CEFR {l}</option>)}
             </select>
           </label>
           <label>
-            词性
+            {t.library.pos}
             <select value={pos} onChange={(e) => reset(setPos)(e.target.value)}>
-              <option value="">全部词性</option>
-              {posList.map((p) => <option key={p} value={p}>{posLabel(p)}</option>)}
+              <option value="">{t.library.allPos}</option>
+              {posList.map((p) => <option key={p} value={p}>{posLabel(p, t)}</option>)}
             </select>
           </label>
           <label>
-            主题
+            {t.library.topic}
             <select value={topic} onChange={(e) => reset(setTopic)(e.target.value)}>
-              <option value="">全部主题</option>
-              {topicList.map((t) => <option key={t} value={t}>{t}</option>)}
+              <option value="">{t.library.allTopics}</option>
+              {topicList.map((x) => <option key={x} value={x}>{topicLabel(x, t)}</option>)}
             </select>
           </label>
           <label>
-            学习状态
+            {t.library.state}
             <select value={state} onChange={(e) => reset(setState)(e.target.value as StateFilter)}>
-              {STATE_OPTIONS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+              {STATE_OPTIONS.map((v) => <option key={v} value={v}>{t.library.states[v]}</option>)}
             </select>
           </label>
         </div>
@@ -108,22 +109,22 @@ export function LibraryPage() {
               <Link to={`/word/${sense.id}`} className={styles.item}>
                 <div className={styles.main}>
                   <div className={styles.lemma} lang="nl">{lexeme.article ? `${lexeme.article} ` : ''}{lexeme.lemma}</div>
-                  <div className={styles.zh}>{sense.zh}</div>
+                  <div className={styles.zh}>{vocab.gloss(sense)}</div>
                   <CefrBadge assessment={lexeme.cefr} />
                   <div className={styles.frequency}><TextbookFrequency rank={lexeme.textbookFrequencyRank} /></div>
                 </div>
-                <span className={`${styles.badge} ${styles[st]}`}>{STATE_LABEL[st]}</span>
+                <span className={`${styles.badge} ${styles[st]}`}>{t.library.states[st]}</span>
               </Link>
             </li>
           );
         })}
       </ul>
-      {cards && rows.length === 0 && <p className="muted">没有符合条件的词</p>}
+      {cards && rows.length === 0 && <p className="muted">{t.library.empty}</p>}
 
       <div className={styles.pager}>
-        <button className="btn" disabled={current === 0} onClick={() => setPage(current - 1)}>上一页</button>
-        <span className="muted">共 {rows.length} 条 · {current + 1}/{pageCount}</span>
-        <button className="btn" disabled={current >= pageCount - 1} onClick={() => setPage(current + 1)}>下一页</button>
+        <button className="btn" disabled={current === 0} onClick={() => setPage(current - 1)}>{t.library.prev}</button>
+        <span className="muted">{t.library.pageInfo(rows.length, current + 1, pageCount)}</span>
+        <button className="btn" disabled={current >= pageCount - 1} onClick={() => setPage(current + 1)}>{t.library.next}</button>
       </div>
     </div>
   );

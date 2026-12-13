@@ -12,26 +12,30 @@ const StatisticsPage = lazy(() => import('../features/statistics/StatisticsPage'
 const SettingsPage = lazy(() => import('../features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
 const TABS = [
-  { to: '/', label: '今日' },
-  { to: '/library', label: '词库' },
-  { to: '/stats', label: '统计' },
-  { to: '/settings', label: '设置' },
-];
+  { to: '/', label: 'today' },
+  { to: '/library', label: 'library' },
+  { to: '/stats', label: 'stats' },
+  { to: '/settings', label: 'settings' },
+] as const;
 
 function PageContent() {
   const { pathname } = useLocation();
-  const { vocab } = useApp();
+  const { vocab, t } = useApp();
   const main = useRef<HTMLElement>(null);
   const word = matchPath('/word/:senseId', pathname);
   const sense = word && vocab.senseById.get(word.params.senseId!);
   const lexeme = sense && vocab.lexemeById.get(sense.lexemeId);
-  const title = lexeme ? `${lexeme.lemma} · 词条详情`
-    : TABS.find((tab) => tab.to === pathname)?.label ?? (pathname === '/study' ? '学习' : '未找到');
+  const tab = TABS.find((x) => x.to === pathname);
+  const title = lexeme ? t.nav.wordDetail(lexeme.lemma)
+    : tab ? t.nav[tab.label] : (pathname === '/study' ? t.nav.study : t.common.notFound);
 
   useEffect(() => {
     document.title = `${title} | Dutch Vocab`;
+  }, [title]);
+
+  useEffect(() => {
     main.current!.focus();
-  }, [pathname, title]);
+  }, [pathname]);
 
   return (
     <main ref={main} id="main-content" className="app-main" tabIndex={-1} aria-label={title}>
@@ -42,9 +46,25 @@ function PageContent() {
         <Route path="/word/:senseId" element={<WordDetailPage />} />
         <Route path="/stats" element={<StatisticsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
-        <Route path="*" element={<h1>未找到</h1>} />
+        <Route path="*" element={<h1>{t.common.notFound}</h1>} />
       </Routes>
     </main>
+  );
+}
+
+function PageLoading() {
+  const { t } = useApp();
+  return <main className="app-main"><div className="loading">{t.common.loading}</div></main>;
+}
+
+function TabBar() {
+  const { t } = useApp();
+  return (
+    <nav className="tabbar" aria-label={t.nav.label}>
+      {TABS.map((tab) => (
+        <NavLink key={tab.to} to={tab.to} end className="tab">{t.nav[tab.label]}</NavLink>
+      ))}
+    </nav>
   );
 }
 
@@ -54,14 +74,10 @@ export function App() {
       <AppProvider>
         <HashRouter>
           <div className="app">
-            <Suspense fallback={<main className="app-main"><div className="loading">加载中…</div></main>}>
+            <Suspense fallback={<PageLoading />}>
               <PageContent />
             </Suspense>
-            <nav className="tabbar" aria-label="主导航">
-              {TABS.map((t) => (
-                <NavLink key={t.to} to={t.to} end className="tab">{t.label}</NavLink>
-              ))}
-            </nav>
+            <TabBar />
             <UpdatePrompt />
           </div>
         </HashRouter>

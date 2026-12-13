@@ -24,7 +24,7 @@ type View = {
 };
 
 export function StudyPage() {
-  const { db, vocab, settings } = useApp();
+  const { db, vocab, settings, t } = useApp();
   const voice = useDutchVoice(settings.speechVoiceURI);
   const [view, setView] = useState<View | null>(null);
   const [busy, setBusy] = useState(false);
@@ -124,13 +124,13 @@ export function StudyPage() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  if (!view) return <div className="loading">加载中…</div>;
+  if (!view) return <div className="loading">{t.common.loading}</div>;
 
   const progress = (
-    <section className={`card ${styles.progress}`} aria-label="今日学习进度" aria-live="polite" aria-atomic="true"
-      title={`今日已作答 ${view.reviewedToday} 次`}>
-      <StudyProgress label="新词" completed={view.newLearned} remaining={view.newLeft} className={styles.newProgress} />
-      <StudyProgress label="复习" completed={view.reviewsCompleted} remaining={view.reviewLeft}
+    <section className={`card ${styles.progress}`} aria-label={t.study.progressLabel} aria-live="polite" aria-atomic="true"
+      title={t.study.answeredToday(view.reviewedToday)}>
+      <StudyProgress label={t.study.newWords} completed={view.newLearned} remaining={view.newLeft} className={styles.newProgress} />
+      <StudyProgress label={t.study.reviews} completed={view.reviewsCompleted} remaining={view.reviewLeft}
         laterToday={view.laterToday} className={styles.reviewProgress} />
     </section>
   );
@@ -140,17 +140,17 @@ export function StudyPage() {
       <div ref={pageRef} className={styles.page}>
         {progress}
         <div className={`card ${styles.finished}`}>
-          <h1 tabIndex={-1}>本轮完成</h1>
+          <h1 tabIndex={-1}>{t.study.finished}</h1>
           {view.laterToday > 0 && view.nextLaterAtMs !== null && (
-            <p className="muted">稍后还有 {view.laterToday} 张（约 {formatTime(view.nextLaterAtMs, settings.timeZone)}）</p>
+            <p className="muted">{t.study.laterAt(view.laterToday, formatTime(view.nextLaterAtMs, settings.timeZone, t.locale))}</p>
           )}
-          <Link to="/" className="btn primary">回到今日</Link>
+          <Link to="/" className="btn primary">{t.study.backToToday}</Link>
           {view.laterToday > 0 && (
             <button type="button" className="btn" disabled={busy} onClick={onPracticeEarly}>
-              提前练习这 {view.laterToday} 张
+              {t.study.practiceEarly(view.laterToday)}
             </button>
           )}
-          {undoable > 0 && <button type="button" className="btn" disabled={busy} onClick={onUndo}>撤销</button>}
+          {undoable > 0 && <button type="button" className="btn" disabled={busy} onClick={onUndo}>{t.common.undo}</button>}
         </div>
       </div>
     );
@@ -162,10 +162,10 @@ export function StudyPage() {
   return (
     <div ref={pageRef} className={styles.page}>
       {progress}
-      <WordFront key={`front:${sense.id}`} lexeme={lexeme} examples={sense.examples} revealed={view.revealed}
+      <WordFront key={`front:${sense.id}`} lexeme={lexeme} examples={vocab.meaning(sense).examples} revealed={view.revealed}
         isNew={current.isNew} voice={voice} rate={settings.speechRate} speechMode={settings.speechMode} />
       {view.revealed && (
-        <section ref={answerRef} key={`answer:${sense.id}`} className={`${styles.reveal} ${styles.answerReveal}`} aria-label="答案" tabIndex={-1}>
+        <section ref={answerRef} key={`answer:${sense.id}`} className={`${styles.reveal} ${styles.answerReveal}`} aria-label={t.study.answer} tabIndex={-1}>
           <div className={styles.revealContent}>
             <WordBack sense={sense} lexeme={lexeme} />
           </div>
@@ -173,10 +173,10 @@ export function StudyPage() {
       )}
 
       <div className="row">
-        <button type="button" className="btn" disabled={busy || undoable === 0} onClick={onUndo}>撤销</button>
-        <button type="button" className="btn" disabled={busy} onClick={onSkip}>跳过</button>
-        <button type="button" className="btn" disabled={busy} onClick={onSuspend}>暂停</button>
-        <Link to={`/word/${sense.id}`} className={`btn ${styles.detail}`}>详情</Link>
+        <button type="button" className="btn" disabled={busy || undoable === 0} onClick={onUndo}>{t.common.undo}</button>
+        <button type="button" className="btn" disabled={busy} onClick={onSkip}>{t.study.skip}</button>
+        <button type="button" className="btn" disabled={busy} onClick={onSuspend}>{t.study.suspend}</button>
+        <Link to={`/word/${sense.id}`} className={`btn ${styles.detail}`}>{t.study.details}</Link>
       </div>
 
       <RatingBar revealed={view.revealed} easyButton={settings.easyButton} busy={busy}
@@ -188,20 +188,21 @@ export function StudyPage() {
 function StudyProgress({ label, completed, remaining, laterToday = 0, className }: {
   label: string; completed: number; remaining: number; laterToday?: number; className: string;
 }) {
+  const { t } = useApp();
   const total = completed + remaining;
   const percent = total === 0 ? 100 : Math.floor(completed / total * 100);
   return (
     <div role="group" aria-label={label} className={`${styles.progressGroup} ${className}`}
-      title={`已完成 ${completed} / ${total} 个`}>
+      title={t.study.completedOf(completed, total)}>
       <strong>{label}</strong>
       <progress className={styles.progressBar} value={total === 0 ? 1 : completed} max={total || 1}
-        aria-label={`${label}进度`} aria-valuetext={`已完成 ${completed} / ${total} 个，剩余 ${remaining} 个，${percent}%`} />
+        aria-label={t.study.progressOf(label)} aria-valuetext={t.study.progressText(completed, total, remaining, percent)} />
       <span className={styles.progressPercent}>{percent}%</span>
-      <span className={styles.progressRemaining}>剩余 {remaining}{laterToday > 0 && <span>（稍后 {laterToday}）</span>}</span>
+      <span className={styles.progressRemaining}>{t.study.remaining(remaining)}{laterToday > 0 && <span>{t.study.laterParen(laterToday)}</span>}</span>
     </div>
   );
 }
 
-function formatTime(ms: number, timeZone: string): string {
-  return new Date(ms).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone });
+function formatTime(ms: number, timeZone: string, locale: string): string {
+  return new Date(ms).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone });
 }

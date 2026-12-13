@@ -11,8 +11,13 @@ import type { AppDb } from '../../src/data/db';
 import { getScheduler } from '../../src/domain/scheduler';
 import { StudyPage } from '../../src/features/study/StudyPage';
 import { DAY, newDb, T0 } from './helpers';
+import { MESSAGES } from '../../src/i18n/messages';
 
-vi.mock('../../src/app/AppContext', () => ({ useApp: vi.fn() }));
+// 默认中文界面；个别测试再用 mockReturnValue 提供 db、settings 等。
+vi.mock('../../src/app/AppContext', async () => {
+  const { MESSAGES } = await import('../../src/i18n/messages');
+  return { useApp: vi.fn(() => ({ t: MESSAGES.zh, vocab: { language: 'zh' } })) };
+});
 
 const words = ['huilen', 'stem', 'stil'];
 const vocab = indexVocab({
@@ -29,7 +34,7 @@ let db: AppDb;
 beforeEach(async () => {
   vi.spyOn(Date, 'now').mockReturnValue(T0);
   db = await newDb({ newLimit: 3 });
-  vi.mocked(useApp).mockReturnValue({ db, vocab, settings: await loadSettings(db), updateSettings: vi.fn() });
+  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, db, vocab, settings: await loadSettings(db), updateSettings: vi.fn() });
 });
 
 afterEach(async () => {
@@ -63,6 +68,7 @@ it('恢复已完成词数且重复评分只计一次，全部完成达到 100%�
   await rate(db, 'huilen-1', 'Again', T0 - 2 * 60_000);
   await rate(db, 'huilen-1', 'Easy', T0);
   vi.mocked(useApp).mockReturnValue({
+    t: MESSAGES.zh,
     db, vocab, settings: { ...await loadSettings(db), easyButton: true }, updateSettings: vi.fn(),
   });
   render(<MemoryRouter><StudyPage /></MemoryRouter>);
@@ -172,6 +178,7 @@ it('评分后更新今日进度，包含稍后复习；本轮完成和撤销时�
 it('复习旧词只推进复习条，新词初次学习只推进新词条，并将稍后再练计入复习', async () => {
   await rate(db, 'huilen-1', 'Good', T0 - 30 * DAY);
   vi.mocked(useApp).mockReturnValue({
+    t: MESSAGES.zh,
     db, vocab, settings: { ...await loadSettings(db), easyButton: true }, updateSettings: vi.fn(),
   });
   const page = render(<MemoryRouter><StudyPage /></MemoryRouter>);
@@ -291,5 +298,34 @@ it('揭晓、关闭提示、评分和撤销后将焦点交给当前内容', asyn
     fireEvent.click(screen.getByRole('button', { name: '跳过' }));
     expect(await screen.findByRole('heading', { name: next })).toHaveFocus();
   }
+  localStorage.removeItem('ratingGuideSeen');
+});
+
+it('英文界面显示英文按钮、英文释义和例句译文，查词链接翻译成英文', async () => {
+  const englishVocab = indexVocab({
+    version: 'test',
+    lexemes: words.map((word) => ({ id: word, lemma: word, pos: 'noun' })),
+    senses: words.map((word) => ({
+      id: `${word}-1`, lexemeId: word, zh: `${word} 的释义`,
+      examples: [{ nl: `Een voorbeeld met ${word}.`, zh: `${word} 的例句译文` }],
+      topics: [], level: 'A1', review: 'reviewed',
+    })),
+  }, {
+    version: 'test', language: 'en',
+    senses: Object.fromEntries(words.map((word) => [`${word}-1`, { gloss: `meaning of ${word}`, examples: [`An example with ${word}.`] }])),
+  });
+  vi.mocked(useApp).mockReturnValue({
+    t: MESSAGES.en, db, vocab: englishVocab, settings: { ...await loadSettings(db), language: 'en' }, updateSettings: vi.fn(),
+  });
+  render(<MemoryRouter><StudyPage /></MemoryRouter>);
+  await screen.findByRole('heading', { name: 'huilen' });
+  expect(screen.getByRole('region', { name: 'Today’s progress' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: /Show answer/ }));
+  expect(await screen.findByText('meaning of huilen')).toBeVisible();
+  expect(screen.getByText('An example with huilen.')).toBeVisible();
+  expect(screen.queryByText('huilen 的释义')).not.toBeInTheDocument();
+  for (const name of ['Forgot', 'Hard', 'Good']) expect(screen.getByRole('button', { name })).toBeVisible();
+  expect(new URL(screen.getByRole('link', { name: 'DeepL: word' }).getAttribute('href')!).hash).toBe('#nl/en/huilen');
+  expect(screen.queryByRole('link', { name: 'Ask 豆包' })).not.toBeInTheDocument();
   localStorage.removeItem('ratingGuideSeen');
 });

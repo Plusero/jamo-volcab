@@ -5,6 +5,12 @@ import type { Lexeme, Sense } from '../../src/domain/types';
 import { LookupActions } from '../../src/features/shared/LookupActions';
 import { aiWordPrompt } from '../../src/platform/dictionary-links';
 
+// 默认中文界面；个别测试再用 mockReturnValue 提供 db、settings 等。
+vi.mock('../../src/app/AppContext', async () => {
+  const { MESSAGES } = await import('../../src/i18n/messages');
+  return { useApp: vi.fn(() => ({ t: MESSAGES.zh, vocab: { language: 'zh' } })) };
+});
+
 const lexeme: Lexeme = { id: 'roepen', lemma: 'roepen', pos: 'verb' };
 const sense: Sense = {
   id: 'roepen-1', lexemeId: 'roepen', zh: '喊叫', level: 'A2', review: 'draft', topics: ['交流'],

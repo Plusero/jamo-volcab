@@ -1,22 +1,22 @@
 import { CEFR_LEVELS } from '../../domain/types';
 import type { CefrAssessment } from '../../domain/types';
+import { useApp } from '../../app/AppContext';
 import styles from './WordDetailPage.module.css';
 
 export function CefrDetails({ assessment }: { assessment: CefrAssessment }) {
+  const { t } = useApp();
+  const na = t.common.notAvailable;
   return (
     <details className={`card ${styles.cefr}`}>
-      <summary>CEFR 分级依据（NT2Lex）</summary>
+      <summary>{t.cefr.detailsSummary}</summary>
       <p>
-        首次出现：{assessment.first_occurrence_level ?? '暂无'}；
-        建议等级：{assessment.suggested_level ?? '无'}；
-        最终等级：{assessment.final_level ?? '暂无'}。
-        建议等级需人工复核，不会自动采用。
+        {t.cefr.detailsLevels(assessment.first_occurrence_level ?? na, assessment.suggested_level ?? t.common.none, assessment.final_level ?? na)}
       </p>
-      <p className="muted">可靠性复核使用工程启发式阈值，并非官方验证的标准。下表保留原始 F、D，— 表示缺失。</p>
+      <p className="muted">{t.cefr.detailsNote}</p>
       {assessment.raw.map((row, index) => (
         <table key={index}>
           <caption>{row.word} · {row.tag}</caption>
-          <thead><tr><th scope="col">等级</th><th scope="col">F</th><th scope="col">D</th></tr></thead>
+          <thead><tr><th scope="col">{t.cefr.level}</th><th scope="col">F</th><th scope="col">D</th></tr></thead>
           <tbody>
             {CEFR_LEVELS.map((level) => (
               <tr key={level}><th scope="row">{level}</th><td>{row.F[level] ?? '—'}</td><td>{row.D[level] ?? '—'}</td></tr>

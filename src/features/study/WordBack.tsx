@@ -12,20 +12,22 @@ type Props = {
 
 /** 用 `key={sense.id}` 渲染，切换词义时状态自然重置。 */
 export function WordBack({ sense, lexeme }: Props) {
+  const { vocab, t } = useApp();
   const vf = lexeme.verbForms;
+  const meaning = vocab.meaning(sense);
 
   return (
     <div className={`card ${styles.back}`}>
-      <div className={styles.zh}>{sense.zh}</div>
+      <div className={styles.zh}>{meaning.gloss}</div>
 
       {(lexeme.plural || vf) && (
         <div className={styles.forms}>
-          {lexeme.plural && <>复数 <span lang="nl">{lexeme.plural}</span>{vf && '　'}</>}
+          {lexeme.plural && <>{t.word.plural} <span lang="nl">{lexeme.plural}</span>{vf && '　'}</>}
           {vf && <span lang="nl">{vf.past} · {vf.pastParticiple} · {vf.aux}</span>}
         </div>
       )}
-      {sense.collocations && sense.collocations.length > 0 && (
-        <div className={styles.forms}>搭配：<span lang="nl">{sense.collocations.join(' / ')}</span></div>
+      {meaning.collocations.length > 0 && (
+        <div className={styles.forms}>{t.word.collocations}<span>{meaning.collocations.join(' / ')}</span></div>
       )}
 
       <NoteEditor senseId={sense.id} />
@@ -36,7 +38,7 @@ export function WordBack({ sense, lexeme }: Props) {
 }
 
 function NoteEditor({ senseId }: { senseId: string }) {
-  const { db } = useApp();
+  const { db, t } = useApp();
   const [note, setNote] = useState<Note | null>(null);
   const [draft, setDraft] = useState('');
   const [, setCrash] = useState();
@@ -56,15 +58,15 @@ function NoteEditor({ senseId }: { senseId: string }) {
   return (
     <div className={styles.note}>
       <div className="row">
-        <label htmlFor="note-text" className="muted">备注</label>
+        <label htmlFor="note-text" className="muted">{t.common.note}</label>
         <button type="button" className={styles.star} disabled={!note} aria-pressed={note?.starred ?? false}
-          aria-label={note?.starred ? '取消收藏' : '收藏'}
+          aria-label={note?.starred ? t.common.unstar : t.common.star}
           onClick={() => note && save({ starred: !note.starred }).catch(onError)}>
           {note?.starred ? '★' : '☆'}
         </button>
       </div>
       <textarea id="note-text" className={styles.textarea} rows={2} disabled={!note} value={draft}
-        placeholder="写点自己的记忆线索…"
+        placeholder={t.word.notePlaceholder}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={() => { if (note && draft !== note.text) save({ text: draft }).catch(onError); }} />
     </div>

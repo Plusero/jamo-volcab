@@ -1,4 +1,6 @@
 type PlaybackState = 'playing' | 'ended';
+/** 由界面按语言翻译成提示文字 */
+export type OnlineSpeechError = 'load-failed' | 'blocked' | 'play-failed';
 
 let activePlayback: { audio: HTMLAudioElement; stop: () => void } | null = null;
 
@@ -21,7 +23,7 @@ export function stopOnlineSpeech(): void {
 export function playOnlineSpeech(
   text: string,
   rate: 'normal' | 'slow',
-  onError: (message: string) => void,
+  onError: (error: OnlineSpeechError) => void,
   onState: (state: PlaybackState) => void,
 ): () => void {
   const url = googleSpeechUrl(text, rate);
@@ -42,10 +44,10 @@ export function playOnlineSpeech(
     audio.load();
   }
 
-  function fail(message: string) {
+  function fail(error: OnlineSpeechError) {
     if (activePlayback?.audio !== audio) return;
     stop();
-    onError(message);
+    onError(error);
   }
 
   audio.onplaying = () => {
@@ -56,12 +58,10 @@ export function playOnlineSpeech(
     stop();
     onState('ended');
   };
-  audio.onerror = () => fail('在线发音加载失败。请检查网络；Google 翻译兼容服务也可能暂时不可用或限流。');
+  audio.onerror = () => fail('load-failed');
   activePlayback = { audio, stop };
   void audio.play().catch((error: unknown) => {
-    fail(error instanceof DOMException && error.name === 'NotAllowedError'
-      ? '浏览器阻止了播放，请再次点击喇叭。'
-      : '在线发音播放失败，请检查网络后重试。');
+    fail(error instanceof DOMException && error.name === 'NotAllowedError' ? 'blocked' : 'play-failed');
   });
   return stop;
 }
