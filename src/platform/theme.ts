@@ -20,3 +20,18 @@ export function applyTheme(theme: Settings['theme']): void {
     // 与学习提示一样，主题缓存允许在 localStorage 被禁用时跳过；设置仍保存在 IndexedDB。
   }
 }
+
+export const PALETTE_STORAGE_KEY = 'dutch-vocab-palette';
+
+/** 配色同样缓存到 localStorage，避免色弱配色用户在启动时先看到标准配色。 */
+export function applyPalette(palette: Settings['palette']): void {
+  if (palette === 'colorblind') document.documentElement.dataset.palette = palette;
+  else delete document.documentElement.dataset.palette;
+
+  try {
+    if (palette === 'colorblind') localStorage.setItem(PALETTE_STORAGE_KEY, palette);
+    else localStorage.removeItem(PALETTE_STORAGE_KEY);
+  } catch {
+    // 同上：缓存失败只影响首次绘制，设置仍保存在 IndexedDB。
+  }
+}

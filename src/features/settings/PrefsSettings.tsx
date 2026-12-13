@@ -6,6 +6,7 @@ import styles from './SettingsPage.module.css';
 const RATES: [Settings['speechRate'], string][] = [['normal', '正常'], ['slow', '慢速']];
 const SPEECH_MODES: [NonNullable<Settings['speechMode']>, string][] = [['online', '在线发音（Google）'], ['system', '设备语音']];
 const THEMES: [Settings['theme'], string][] = [['system', '跟随系统'], ['light', '浅色'], ['dark', '深色']];
+const PALETTES: [NonNullable<Settings['palette']>, string][] = [['standard', '标准'], ['colorblind', '色弱友好']];
 
 function Radios<T extends string>({ name, label, options, value, onChange }: {
   name: string; label: string; options: [T, string][]; value: T; onChange(v: T): void;
@@ -68,6 +69,8 @@ export function PrefsSettings() {
       <section className="card">
         <h2>外观</h2>
         <Radios name="theme" label="主题" options={THEMES} value={settings.theme} onChange={(theme) => updateSettings({ theme })} />
+        <Radios name="palette" label="配色" options={PALETTES} value={settings.palette ?? 'standard'} onChange={(palette) => updateSettings({ palette })} />
+        <p className="muted">「色弱友好」让评分按钮在红绿色弱、蓝黄色弱下也容易区分：暖色表示没想起，冷色表示想起来了。</p>
       </section>
     </>
   );

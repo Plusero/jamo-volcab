@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS: Settings = {
   speechMode: 'system',
   speechVoiceURI: null,
   theme: 'system',
+  palette: 'standard',
   lastExportAtMs: null,
 };
 

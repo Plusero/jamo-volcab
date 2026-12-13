@@ -3,7 +3,7 @@ import { AppDb } from '../data/db';
 import { loadSettings, saveSettings } from '../application/settings';
 import { loadVocab, type VocabIndex } from '../application/vocab';
 import type { Settings } from '../domain/types';
-import { applyTheme, THEME_STORAGE_KEY } from '../platform/theme';
+import { applyPalette, applyTheme, PALETTE_STORAGE_KEY, THEME_STORAGE_KEY } from '../platform/theme';
 
 export type AppState = {
   db: AppDb;
@@ -29,6 +29,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const settings = loadSettings(db).then((settings) => {
       applyTheme(settings.theme);
+      applyPalette(settings.palette);
       return settings;
     });
     Promise.all([loadVocab(), settings])
@@ -40,10 +41,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     function onStorage(event: StorageEvent) {
-      if (event.key !== THEME_STORAGE_KEY) return;
-      const theme = (event.newValue ?? 'system') as Settings['theme'];
-      applyTheme(theme);
-      setState((s) => s && { ...s, settings: { ...s.settings, theme } });
+      if (event.key === THEME_STORAGE_KEY) {
+        const theme = (event.newValue ?? 'system') as Settings['theme'];
+        applyTheme(theme);
+        setState((s) => s && { ...s, settings: { ...s.settings, theme } });
+      } else if (event.key === PALETTE_STORAGE_KEY) {
+        const palette = (event.newValue ?? 'standard') as NonNullable<Settings['palette']>;
+        applyPalette(palette);
+        setState((s) => s && { ...s, settings: { ...s.settings, palette } });
+      }
     }
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -57,6 +63,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     async updateSettings(patch) {
       const settings = await saveSettings(db, patch);
       applyTheme(settings.theme);
+      applyPalette(settings.palette);
       setState((s) => s && { ...s, settings });
     },
   };

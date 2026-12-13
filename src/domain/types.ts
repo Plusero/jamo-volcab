@@ -52,6 +52,8 @@ export const Settings = z.object({
   speechMode: z.enum(['online', 'system']).optional(),
   speechVoiceURI: z.string().nullable().optional(),
   theme: z.enum(['system', 'light', 'dark']),
+  // 旧版设置和备份没有此字段，按标准配色处理
+  palette: z.enum(['standard', 'colorblind']).optional(),
   lastExportAtMs: z.number().nullable(),
 });
 export type Settings = z.infer<typeof Settings>;

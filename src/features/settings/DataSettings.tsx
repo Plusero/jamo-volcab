@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useApp } from '../../app/AppContext';
 import { exportBackup, parseBackup, restoreBackup } from '../../application/backup';
 import { shareOrDownload } from '../../platform/files';
-import { applyTheme } from '../../platform/theme';
+import { applyPalette, applyTheme } from '../../platform/theme';
 import { formatDateTime } from '../shared/word';
 import styles from './SettingsPage.module.css';
 
@@ -27,6 +27,7 @@ export function DataSettings() {
     if (!ok) return;
     await restoreBackup(db, backup);
     applyTheme(backup.data.settings?.theme ?? 'system');
+    applyPalette(backup.data.settings?.palette);
     location.reload();
   }
 

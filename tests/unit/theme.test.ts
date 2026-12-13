@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { applyTheme, THEME_STORAGE_KEY } from '../../src/platform/theme';
+import { applyPalette, applyTheme, PALETTE_STORAGE_KEY, THEME_STORAGE_KEY } from '../../src/platform/theme';
 
 const html = readFileSync('index.html', 'utf8');
 const themeColorMedia = () => [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')]
@@ -12,12 +12,14 @@ beforeEach(() => {
   document.head.innerHTML = html.match(/<meta name="color-scheme"[^>]*>/)![0]
     + html.match(/<meta name="theme-color"[^>]*>/g)!.join('');
   delete document.documentElement.dataset.theme;
+  delete document.documentElement.dataset.palette;
   localStorage.clear();
 });
 afterEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
   delete document.documentElement.dataset.theme;
+  delete document.documentElement.dataset.palette;
 });
 
 it.each(['light', 'dark'] as const)('HTML 启动脚本在应用加载前恢复 %s 主题', (theme) => {
@@ -45,4 +47,19 @@ it('本地缓存不可用时仍应用当前主题', () => {
   applyTheme('dark');
   expect(document.documentElement.dataset.theme).toBe('dark');
   expect(document.querySelector('meta')!.content).toBe('dark');
+});
+
+it('HTML 启动脚本在应用加载前恢复色弱友好配色', () => {
+  applyPalette('colorblind');
+  delete document.documentElement.dataset.palette;
+  bootstrap(document, localStorage);
+  expect(document.documentElement.dataset.palette).toBe('colorblind');
+});
+
+it.each(['standard', undefined] as const)('切回标准配色（%s）时清除配色缓存及覆盖', (palette) => {
+  applyPalette('colorblind');
+  applyPalette(palette);
+  bootstrap(document, localStorage);
+  expect(localStorage.getItem(PALETTE_STORAGE_KEY)).toBeNull();
+  expect(document.documentElement.dataset.palette).toBeUndefined();
 });
