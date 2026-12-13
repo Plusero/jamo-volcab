@@ -4,10 +4,13 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { applyTheme, THEME_STORAGE_KEY } from '../../src/platform/theme';
 
 const html = readFileSync('index.html', 'utf8');
+const themeColorMedia = () => [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')]
+  .map((meta) => [meta.dataset.scheme, meta.media]);
 const bootstrap = new Function('document', 'localStorage', html.match(/<script>([\s\S]*?)<\/script>/)![1]);
 
 beforeEach(() => {
-  document.head.innerHTML = '<meta name="color-scheme" content="light dark">';
+  document.head.innerHTML = html.match(/<meta name="color-scheme"[^>]*>/)![0]
+    + html.match(/<meta name="theme-color"[^>]*>/g)!.join('');
   delete document.documentElement.dataset.theme;
   localStorage.clear();
 });
@@ -24,6 +27,7 @@ it.each(['light', 'dark'] as const)('HTML 启动脚本在应用加载前恢复 %
   bootstrap(document, localStorage);
   expect(document.documentElement.dataset.theme).toBe(theme);
   expect(document.querySelector('meta')!.content).toBe(theme);
+  expect(themeColorMedia()).toEqual([['light', theme === 'light' ? 'all' : 'not all'], ['dark', theme === 'dark' ? 'all' : 'not all']]);
 });
 
 it('切回跟随系统时清除主题缓存及覆盖', () => {
@@ -33,6 +37,7 @@ it('切回跟随系统时清除主题缓存及覆盖', () => {
   expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
   expect(document.documentElement.dataset.theme).toBeUndefined();
   expect(document.querySelector('meta')!.content).toBe('light dark');
+  expect(themeColorMedia()).toEqual([['light', '(prefers-color-scheme: light)'], ['dark', '(prefers-color-scheme: dark)']]);
 });
 
 it('本地缓存不可用时仍应用当前主题', () => {

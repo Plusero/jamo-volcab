@@ -1,4 +1,5 @@
-/* 设计令牌：页面用 CSS Modules，颜色/间距一律引用这里的变量。 */
+/* 设计令牌：页面用 CSS Modules，颜色/间距一律引用这里的变量。
+   评分色沿「暖=没想起 → 冷=想起」排列，红绿色弱下仍可区分；强调色用墨色，避免与评分色混淆。 */
 :root {
   --bg: #faf7f2;
   --surface: #ffffff;
@@ -6,12 +7,12 @@
   --muted: #6b665e;
   --border: #e4ded4;
   --control-border: #8c8375;
-  --accent: #b84307;
+  --accent: #1f1d1a;
   --accent-text: #ffffff;
-  --again: #c92a2a;
-  --hard: #a35100;
-  --good: #237b35;
-  --easy: #1971c2;
+  --again: #c2255c;
+  --hard: #8f5f00;
+  --good: #00778a;
+  --easy: #4b46c8;
   --radius: 0.75rem;
   --gap: 1rem;
   --tabbar-h: 3.5rem;
@@ -29,12 +30,12 @@
     --muted: #a39d93;
     --border: #3a3732;
     --control-border: #857d71;
-    --accent: #ff7a2e;
+    --accent: #f1ede6;
     --accent-text: #171614;
-    --again: #ff6b6b;
-    --hard: #ffa94d;
-    --good: #51cf66;
-    --easy: #4dabf7;
+    --again: #ff8fb3;
+    --hard: #eebf55;
+    --good: #4fd0e0;
+    --easy: #b0a8ff;
     color-scheme: dark;
   }
 }
@@ -46,12 +47,12 @@
   --muted: #a39d93;
   --border: #3a3732;
   --control-border: #857d71;
-  --accent: #ff7a2e;
+  --accent: #f1ede6;
   --accent-text: #171614;
-  --again: #ff6b6b;
-  --hard: #ffa94d;
-  --good: #51cf66;
-  --easy: #4dabf7;
+  --again: #ff8fb3;
+  --hard: #eebf55;
+  --good: #4fd0e0;
+  --easy: #b0a8ff;
   color-scheme: dark;
 }
 

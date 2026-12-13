@@ -5,16 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="text-scale" content="scale" />
     <meta name="color-scheme" content="light dark" />
+    <!-- 浏览器栏颜色与页面背景 --bg 一致；手动选主题时由下方脚本和 applyTheme 改写 media。 -->
+    <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)" data-scheme="light" />
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)" data-scheme="dark" />
     <script>
       try {
         const theme = localStorage.getItem('dutch-vocab-theme');
         if (theme) {
           document.documentElement.dataset.theme = theme;
           document.querySelector('meta[name="color-scheme"]').content = theme;
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.media = meta.dataset.scheme === theme ? 'all' : 'not all';
         }
       } catch { /* localStorage 不可用时跟随系统，应用启动后读取 IndexedDB 设置。 */ }
     </script>
-    <meta name="theme-color" content="#e8590c" />
     <!-- 在线发音：Google translate_tts 收到非 Google 站点的 Referer 会返回 404。<audio> 没有 referrerpolicy 属性，只能用页面级策略：跨域请求不带 Referer，同源请求不变。 -->
     <meta name="referrer" content="same-origin" />
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
