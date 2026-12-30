@@ -41,6 +41,31 @@ On a keyboard, press `Space` to reveal the answer and `1`, `2`, `3` or `4` to ra
 
 **CEFR level** is the first level where the entry appears in NT2Lex. Look beside the part of speech on a card, in **Words**, or below the word title in **Details**. The labels “to review” and “weak evidence” flag uncertain levels. The app keeps the original level until someone reviews the suggestion. Expand **CEFR level evidence (NT2Lex)** to see the raw data. The default checks use frequency F ≥ 2 and dispersion D > 0. These thresholds are project heuristics without official validation. See [how levels are assessed](docs/CONTENT_SOURCES.md#cefr-首次出现与可靠性复核).
 
+### Choose your starting level
+
+Pick a level on **Today** before your first card, or change it any time under **Settings → Study**. The level decides which new words you see. Words you’ve already started keep their reviews.
+
+| Level | New words |
+|---|---|
+| A0 | Everything, with the most common words first |
+| A1 | A1 words first, then higher levels. Skips about 200 of the most common words, such as *de*, *zijn* and *en* |
+| A2, B1, B2, C1 | Words at that level first, then higher levels. Skips all words below it |
+
+**The CEFR label decides which words you get. Frequency only decides their order within a level.** They are separate facts about each word, both from NT2Lex.
+
+| | What it tells you | What it does here |
+|---|---|---|
+| CEFR label | The lowest level whose textbooks contain the word | Decides which new words you get |
+| Frequency | How often the word appears in textbooks | Puts more common words first within a level |
+
+The two don’t always agree. *De koning* is the 140th most common word, but it’s labelled A2 because it doesn’t appear in the A1 textbooks. If you start at B1, you won’t get it as a new word.
+
+- **Rank ranges:** each option shows a range of textbook frequency ranks, where 1 is the most common word. From A1 up, it covers the middle half of the words with that label, so ranges overlap. It’s a guide to how common the words are, not a rule for which ones you get.
+- **A0 and A1:** NT2Lex has no A0 label, so this is the one place where frequency decides which words you get. A1 skips the words labelled A1 that rank in the top 200. A0 includes them, and its range shows their ranks.
+- **Uncertain labels:** about 59% of entries are marked “weak evidence”, so some words will feel too easy or too hard for their level. Use **I already know this** for the easy ones and **Skip** or **Suspend** for the hard ones.
+
+See [the exact rules](docs/CONTENT_SOURCES.md#起始等级与新词顺序) (in Chinese).
+
 ### Set your daily workload
 
 Under **Settings → Study**, the default daily goal is 60 cards, including up to 20 new words. More reviews leave less room for new words. The app sets your allowance when you first open it each day. Refreshing the page keeps that allowance. A new study day starts at 4 a.m. in your selected time zone.

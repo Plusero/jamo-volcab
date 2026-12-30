@@ -8,6 +8,15 @@ import { z } from 'zod';
 export const Rating = z.enum(['Again', 'Hard', 'Good', 'Easy']);
 export type Rating = z.infer<typeof Rating>;
 
+export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
+export const CefrLevel = z.enum(CEFR_LEVELS);
+export type CefrLevel = z.infer<typeof CefrLevel>;
+
+/** 用户选择的起始等级。A0 = 零基础；词库本身没有 A0，见 newWordOrder()。 */
+export const START_LEVELS = ['A0', ...CEFR_LEVELS] as const;
+export const StartLevel = z.enum(START_LEVELS);
+export type StartLevel = z.infer<typeof StartLevel>;
+
 /** ts-fsrs 卡片的 JSON 形式：Date 字段存为 `<字段名>Ms` 毫秒。 */
 export const FsrsState = z.record(z.string(), z.union([z.number(), z.string(), z.null()]));
 export type FsrsState = z.infer<typeof FsrsState>;
@@ -47,6 +56,8 @@ export type Note = z.infer<typeof Note>;
 export const Settings = z.object({
   dailyTarget: z.number().int().min(0),
   newLimit: z.number().int().min(0),
+  // 新词的起始等级；旧版设置和备份没有此字段，按 A0（从头开始）处理
+  startLevel: StartLevel.optional(),
   timeZone: z.string(),
   dayBoundaryHour: z.number().int().min(0).max(23),
   easyButton: z.boolean(),
@@ -78,10 +89,6 @@ export const BackupFile = z.object({
 export type BackupFile = z.infer<typeof BackupFile>;
 
 /* --------------------------------- 词库 --------------------------------- */
-
-export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
-export const CefrLevel = z.enum(CEFR_LEVELS);
-export type CefrLevel = z.infer<typeof CefrLevel>;
 
 export const CefrThresholds = z.object({
   min_frequency: z.number().finite().positive(),

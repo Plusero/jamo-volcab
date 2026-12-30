@@ -18,7 +18,7 @@ beforeEach(async () => {
   vi.spyOn(Date, 'now').mockReturnValue(T0);
   db = await newDb({ newLimit: 3 });
   vi.mocked(useApp).mockReturnValue({
-    t: MESSAGES.zh, db, vocab: { version: 'test', senseOrder: SENSES }, settings: await loadSettings(db), updateSettings: vi.fn(),
+    t: MESSAGES.zh, db, vocab: { version: 'test', senseOrder: SENSES, lexemeById: new Map() }, settings: await loadSettings(db), updateSettings: vi.fn(),
   } as unknown as AppState);
 });
 
@@ -46,4 +46,18 @@ it('应用从后台恢复时已是新的学习日，今日概况随之更新', a
 
   setVisibility('visible');
   await waitFor(() => expect(overview).toHaveTextContent('0今日已复习'));
+});
+
+it('还没开始学时可以选起始等级，开始后不再显示', async () => {
+  const { unmount } = render(<MemoryRouter><TodayPage /></MemoryRouter>);
+  const select = await screen.findByRole('combobox', { name: /从哪个等级开始/ });
+  expect(select).toHaveValue('A0');
+  fireEvent.change(select, { target: { value: 'A2' } });
+  expect(vi.mocked(useApp)().updateSettings).toHaveBeenCalledExactlyOnceWith({ startLevel: 'A2' });
+  unmount();
+
+  await rate(db, 's-0', 'Good', T0);
+  render(<MemoryRouter><TodayPage /></MemoryRouter>);
+  await screen.findByRole('region', { name: '今日概况' });
+  expect(screen.queryByRole('combobox')).toBeNull();
 });

@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useApp, type AppState } from '../../src/app/AppContext';
 import { DEFAULT_SETTINGS } from '../../src/application/settings';
+import { indexVocab } from '../../src/application/vocab';
 import { StudySettings } from '../../src/features/settings/StudySettings';
 import { MESSAGES } from '../../src/i18n/messages';
 
@@ -12,10 +13,17 @@ vi.mock('../../src/app/AppContext', async () => {
   return { useApp: vi.fn(() => ({ t: MESSAGES.zh, vocab: { language: 'zh' } })) };
 });
 const updateSettings = vi.fn();
+const vocab = indexVocab({
+  version: 'test', senses: [],
+  lexemes: [1133, 2134, 4290, 8218, 13564].map((rank) => ({
+    id: `${rank}`, lemma: `${rank}`, pos: 'noun', textbookFrequencyRank: rank,
+    cefr: { first_occurrence_level: 'A2', suggested_level: null, final_level: 'A2', review_status: 'reliable', raw: [] },
+  })),
+});
 
 beforeEach(() => {
   updateSettings.mockReset();
-  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, settings: DEFAULT_SETTINGS, updateSettings } as unknown as AppState);
+  vi.mocked(useApp).mockReturnValue({ t: MESSAGES.zh, vocab, settings: DEFAULT_SETTINGS, updateSettings } as unknown as AppState);
 });
 afterEach(cleanup);
 
@@ -51,4 +59,15 @@ it('保存有效时区前移除两侧空格，不保存未改变的值', () => {
   fireEvent.blur(field);
   expect(field).toHaveValue('Europe/Paris');
   expect(updateSettings).toHaveBeenCalledExactlyOnceWith({ timeZone: 'Europe/Paris' });
+});
+
+it('起始等级默认 A0，可选到 C1，选择后立即保存', () => {
+  render(<StudySettings />);
+  const field = screen.getByRole('combobox', { name: '起始等级' });
+  expect(field).toHaveValue('A0');
+  expect([...field.querySelectorAll('option')].map((o) => o.value)).toEqual(['A0', 'A1', 'A2', 'B1', 'B2', 'C1']);
+  expect(screen.getByRole('option', { name: 'A2 · 词频 2,100–8,200' })).toHaveValue('A2');
+  expect(screen.getByRole('option', { name: 'B1' })).toHaveValue('B1'); // 没有词频数据时只显示等级
+  fireEvent.change(field, { target: { value: 'B1' } });
+  expect(updateSettings).toHaveBeenCalledExactlyOnceWith({ startLevel: 'B1' });
 });

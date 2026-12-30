@@ -29,7 +29,7 @@ async function seeded() {
 describe('备份', () => {
   it('导出后导入空库，数据一致，下一次调度结果相同', async () => {
     const a = await seeded();
-    await saveSettings(a, { speechVoiceURI: 'ellen', speechMode: 'system' });
+    await saveSettings(a, { speechVoiceURI: 'ellen', speechMode: 'system', startLevel: 'B1' });
     await markKnown(a, 's-2', T0);
     const { json, fileName } = await exportBackup(a, T0);
     expect(fileName).toMatch(/^dutch-vocab-backup-\d{8}T\d{6}Z\.json$/);
@@ -39,6 +39,7 @@ describe('备份', () => {
     expect(await dump(b)).toEqual(await dump(a));
     expect((await b.settings.get('main'))?.speechVoiceURI).toBe('ellen');
     expect((await b.settings.get('main'))?.speechMode).toBe('system');
+    expect((await b.settings.get('main'))?.startLevel).toBe('B1');
     expect((await b.cards.get('s-2'))?.known).toBe(true);
 
     const s = await getScheduler();

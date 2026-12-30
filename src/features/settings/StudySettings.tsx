@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useApp } from '../../app/AppContext';
+import { StartLevelSelect } from '../shared/StartLevelSelect';
 import styles from './SettingsPage.module.css';
 
 function NumberField({ label, value, onSave }: { label: string; value: number; onSave(v: number): void }) {
@@ -42,6 +43,11 @@ export function StudySettings() {
       <h2>{t.settings.study}</h2>
       <NumberField label={t.settings.dailyTarget} value={settings.dailyTarget} onSave={(dailyTarget) => updateSettings({ dailyTarget })} />
       <NumberField label={t.settings.newLimit} value={settings.newLimit} onSave={(newLimit) => updateSettings({ newLimit })} />
+      <label className={styles.field}>
+        <span>{t.settings.startLevel}</span>
+        <StartLevelSelect />
+      </label>
+      <p className={`muted ${styles.help}`}>{t.settings.startLevelHelp} {t.settings.startLevelReviews}</p>
       <label className={styles.field}>
         <span>{t.settings.timeZone}</span>
         <input

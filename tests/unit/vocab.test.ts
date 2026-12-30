@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { indexVocab, searchSenses } from '../../src/application/vocab';
+import { indexVocab, newWordOrder, searchSenses, startLevelRanks } from '../../src/application/vocab';
 import type { CefrAssessment, CefrLevel, Sense, Vocab } from '../../src/domain/types';
 
 function grade(level: CefrLevel, suggested: CefrLevel | null = null): CefrAssessment {
@@ -61,4 +61,34 @@ it('英文释义覆盖中文的释义、例句译文和搭配；搜索匹配当�
   expect(searchSenses(ix, { q: 'BICYCLE' }).rows.map((r) => r.sense.id)).toEqual(['a']);
   expect(searchSenses(ix, { q: '自行车' }).total).toBe(0);
   expect(searchSenses(indexVocab(vocab), { q: '自行车' }).rows.map((r) => r.sense.id)).toEqual(['a']);
+});
+
+it('起始等级：A0 保持词库顺序；其他等级先学该等级的词再逐级往上，A1 跳过最常用的基础词', () => {
+  const rows = [
+    ['de', 'A1', 1], ['zo', 'A2', 50], ['week', 'A1', 200], ['regering', 'B1', 900], ['bed', 'A1', 222],
+    ['koning', 'A2', 140], ['octrooi', 'C1', 9000], ['besef', 'B2', 4000], ['dank je wel', 'sample'],
+  ] as const;
+  const ix = indexVocab({
+    version: 'test',
+    lexemes: rows.map(([id, , rank]) => ({ id, lemma: id, pos: 'noun', textbookFrequencyRank: rank })),
+    senses: rows.map(([id, level]) => sense(id, level)),
+  });
+  const all = rows.map(([id]) => id);
+  expect(newWordOrder(ix)).toEqual(all); // 旧设置没有起始等级
+  expect(newWordOrder(ix, 'A0')).toEqual(all);
+  expect(newWordOrder(ix, 'A1')).toEqual(['bed', 'dank je wel', 'zo', 'koning', 'regering', 'besef', 'octrooi']);
+  expect(newWordOrder(ix, 'A2')).toEqual(['zo', 'koning', 'regering', 'besef', 'octrooi']);
+  expect(newWordOrder(ix, 'B2')).toEqual(['besef', 'octrooi']);
+  expect(newWordOrder(ix, 'C1')).toEqual(['octrooi']);
+  expect(ix.senseOrder).toEqual(all); // 排序不改动词库顺序
+});
+
+it('起始等级的词频范围：A0 是最常用的基础词，其余取中间一半，并保留两位有效数字', () => {
+  const rows = [
+    ['A1', 1], ['A1', 90], ['A1', 200], // 基础词，只算进 A0
+    ['A1', 201], ['A1', 512], ['A1', 987], ['A1', 1876], ['A1', 15222], // 极端值不影响范围
+    ['B1', 5153], ['C1', undefined],
+  ] as const;
+  const lexemes = rows.map(([level, rank], i) => ({ id: `${i}`, lemma: `${i}`, pos: 'noun', cefr: grade(level), textbookFrequencyRank: rank }));
+  expect(startLevelRanks(indexVocab({ version: 'test', lexemes, senses: [] }))).toEqual({ A0: [1, 200], A1: [510, 1900], B1: [5200, 5200] });
 });

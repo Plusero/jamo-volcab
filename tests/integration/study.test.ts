@@ -116,8 +116,10 @@ describe('学习流程', () => {
 
   it('标为已掌握：不再出现、不写日志、不占新词额度，由后面的新词补上；恢复后回到新词队列', async () => {
     const db = await newDb({ newLimit: 3 });
+    expect((await getToday(db, SENSES, T0)).started).toBe(false);
     await markKnown(db, 's-0', T0);
     const t = await getToday(db, SENSES, T0);
+    expect(t.started).toBe(true);
     expect(t.queue.newSenseIds).toEqual(['s-1', 's-2', 's-3']);
     expect(t.queue.due).toEqual([]);
     expect(t.newIntroduced).toBe(0);

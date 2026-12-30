@@ -21,11 +21,13 @@ export type Today = {
   reviewedToday: number;
   /** 今天已复习且今天不再到期的词义数，重复复习只计一次。 */
   reviewsCompletedToday: number;
+  /** 是否已经学过或标记过任何词 */
+  started: boolean;
 };
 
 /**
  * 今日状态。当天第一次调用时固定到期数 D，之后刷新不会重算；新词额度随当前设置变化。
- * @param senseOrder 词库中未退役词义的学习顺序
+ * @param senseOrder 新词的学习顺序，见 newWordOrder()
  */
 export async function getToday(db: AppDb, senseOrder: readonly string[], nowMs: number): Promise<Today> {
   const settings = await loadSettings(db);
@@ -59,6 +61,7 @@ export async function getToday(db: AppDb, senseOrder: readonly string[], nowMs: 
     queue: buildQueue(due, newSenseIds, nowMs),
     reviewedToday: logsToday.length,
     reviewsCompletedToday: completed.size,
+    started: known.size > 0,
   };
 }
 

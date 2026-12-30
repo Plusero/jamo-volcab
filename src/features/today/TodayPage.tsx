@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../app/AppContext';
 import { languageOf } from '../../application/settings';
 import { getToday, type Today } from '../../application/study';
+import { newWordOrder } from '../../application/vocab';
 import china from '../../assets/china.svg';
 import uk from '../../assets/uk.svg';
 import { LANGUAGES, LANGUAGE_NAMES } from '../../i18n/messages';
+import { StartLevelSelect } from '../shared/StartLevelSelect';
 import styles from './TodayPage.module.css';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -15,11 +17,12 @@ export function TodayPage() {
   const { db, vocab, settings, updateSettings, t } = useApp();
   const [today, setToday] = useState<Today | null>(null);
   const [, setCrash] = useState();
+  const newWords = useMemo(() => newWordOrder(vocab, settings.startLevel), [vocab, settings.startLevel]);
 
   useEffect(() => {
     let live = true;
     const load = () => {
-      getToday(db, vocab.senseOrder, Date.now())
+      getToday(db, newWords, Date.now())
         .then((next) => { if (live) setToday(next); })
         // 交给 ErrorBoundary：在渲染期间抛出
         .catch((e: unknown) => setCrash(() => { throw e; }));
@@ -32,7 +35,7 @@ export function TodayPage() {
       live = false;
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [db, vocab.senseOrder]);
+  }, [db, newWords]);
 
   if (!today) return <div className="loading">{t.common.loading}</div>;
 
@@ -64,6 +67,14 @@ export function TodayPage() {
         <Stat value={today.reviewedToday} label={t.today.reviewedToday} />
       </section>
       {queue.laterToday > 0 && <p className="muted">{t.today.later(queue.laterToday)}</p>}
+
+      {!today.started && (
+        <label className={`card ${styles.startLevel}`}>
+          <strong>{t.today.startLevelTitle}</strong>
+          <StartLevelSelect />
+          <span className="muted">{t.settings.startLevelHelp} {t.today.startLevelLater}</span>
+        </label>
+      )}
 
       {finished ? (
         <p className={styles.done}>{t.today.done}</p>

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../app/AppContext';
 import { getToday, markKnown, rate, setSuspended, undoLast } from '../../application/study';
+import { newWordOrder } from '../../application/vocab';
 import type { Rating } from '../../domain/types';
 import { useDutchVoice } from '../../platform/speech';
 import { ratingForKey } from './display';
@@ -32,6 +33,7 @@ export function StudyPage() {
   const [view, setView] = useState<View | null>(null);
   const [busy, setBusy] = useState(false);
   const [steps, setSteps] = useState<Step[]>([]); // 本页面会话里还可以撤销的操作，最近的在最后
+  const newWords = useMemo(() => newWordOrder(vocab, settings.startLevel), [vocab, settings.startLevel]);
   const busyRef = useRef(false);
   const pageRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLElement>(null);
@@ -40,7 +42,7 @@ export function StudyPage() {
 
   /** 重新计算今日队列并选出下一张；`showSenseId` 用于撤销后重新展示那张卡。 */
   async function refresh(skipped: Set<string>, showSenseId?: string, practiceEarly = false) {
-    const { queue, reviewedToday, newIntroduced, reviewsCompletedToday } = await getToday(db, vocab.senseOrder, Date.now());
+    const { queue, reviewedToday, newIntroduced, reviewsCompletedToday } = await getToday(db, newWords, Date.now());
     if (practiceEarly) {
       earlyPracticeIds.current = new Set(queue.laterSenseIds);
       skipped = new Set([...skipped].filter((id) => !earlyPracticeIds.current.has(id)));
