@@ -17,10 +17,21 @@ export function TodayPage() {
   const [, setCrash] = useState();
 
   useEffect(() => {
-    getToday(db, vocab.senseOrder, Date.now())
-      .then(setToday)
-      // 交给 ErrorBoundary：在渲染期间抛出
-      .catch((e: unknown) => setCrash(() => { throw e; }));
+    let live = true;
+    const load = () => {
+      getToday(db, vocab.senseOrder, Date.now())
+        .then((next) => { if (live) setToday(next); })
+        // 交给 ErrorBoundary：在渲染期间抛出
+        .catch((e: unknown) => setCrash(() => { throw e; }));
+    };
+    // iPhone 主屏幕应用从后台恢复时不会重新加载页面，可能已经过了 04:00，也可能有卡到期。
+    const onVisibilityChange = () => { if (document.visibilityState === 'visible') load(); };
+    load();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      live = false;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
   }, [db, vocab.senseOrder]);
 
   if (!today) return <div className="loading">{t.common.loading}</div>;
