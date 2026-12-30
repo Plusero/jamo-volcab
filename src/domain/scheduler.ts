@@ -44,6 +44,9 @@ export function getScheduler(): Promise<Scheduler> {
       enableFuzz: false,
       learningSteps: ['1m', '10m'],
       relearningSteps: ['10m'],
+      // 取固定步长和 FSRS-7 模型间隔中较长的一个（「忘记」最多 1 天），所以上面的步长只是最短等待时间。
+      // 这也是 FSRS-7 的默认值；改为 false 则严格按步长，新词评「认识」会在 10 分钟后再出现。
+      allowModelOverride: true,
     } as never)) as unknown as LibScheduler;
     return {
       newState: (nowMs) => encode(lib.newCard({ now: new Date(nowMs) })),

@@ -27,7 +27,7 @@ On your first visit, the app chooses English or Chinese based on your browser pr
 | Good | You remembered it without much effort. |
 | Easy | You remembered it immediately. Enable this optional button under **Settings → Study**. |
 
-Cards marked **Forgot** come back in a few minutes. **Today** counts these cards under “more later today”.
+Cards marked **Forgot** come back soon, from about a minute for a new word to as long as a day for a word you already know. **Today** counts those due later the same day under “more later today”.
 
 - **Undo** reverses your last rating.
 - **Skip** sets the card aside for this round without changing its schedule.
