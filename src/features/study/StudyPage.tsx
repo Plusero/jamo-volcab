@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../app/AppContext';
-import { getToday, rate, setSuspended, undoLast } from '../../application/study';
+import { getToday, markKnown, rate, setSuspended, undoLast } from '../../application/study';
 import type { Rating } from '../../domain/types';
 import { useDutchVoice } from '../../platform/speech';
 import { ratingForKey } from './display';
@@ -23,12 +23,15 @@ type View = {
   nextLaterAtMs: number | null;
 };
 
+/** 可以撤销的一步：评分（撤销最后一条日志），或把新词标为「已掌握」。 */
+type Step = { kind: 'rate' } | { kind: 'known'; senseId: string };
+
 export function StudyPage() {
   const { db, vocab, settings, t } = useApp();
   const voice = useDutchVoice(settings.speechVoiceURI);
   const [view, setView] = useState<View | null>(null);
   const [busy, setBusy] = useState(false);
-  const [undoable, setUndoable] = useState(0); // 本页面会话里已评分、还可以撤销的次数
+  const [steps, setSteps] = useState<Step[]>([]); // 本页面会话里还可以撤销的操作，最近的在最后
   const busyRef = useRef(false);
   const pageRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLElement>(null);
@@ -88,15 +91,23 @@ export function StudyPage() {
     await rate(db, current!.senseId, rating, Date.now());
     // 提前练习每张卡一遍；评分后再次进入等待的卡，需要主动开启下一轮。
     earlyPracticeIds.current.delete(current!.senseId);
-    setUndoable((n) => n + 1);
+    setSteps((s) => [...s, { kind: 'rate' }]);
     await refresh(view!.skipped);
   });
   const onUndo = () => run(async () => {
-    const senseId = await undoLast(db);
-    setUndoable((n) => n - 1);
+    const step = steps.at(-1)!;
+    if (step.kind === 'known') await setSuspended(db, step.senseId, false, Date.now());
+    const senseId = step.kind === 'known' ? step.senseId : await undoLast(db);
+    setSteps((s) => s.slice(0, -1));
     const skipped = new Set(view!.skipped);
     skipped.delete(senseId);
     await refresh(skipped, senseId);
+  });
+  const onKnown = () => run(async () => {
+    const { senseId } = current!;
+    await markKnown(db, senseId, Date.now());
+    setSteps((s) => [...s, { kind: 'known', senseId }]);
+    await refresh(view!.skipped);
   });
   const onSkip = () => run(() => refresh(new Set(view!.skipped).add(current!.senseId)));
   const onPracticeEarly = () => run(() => refresh(view!.skipped, undefined, true));
@@ -150,7 +161,7 @@ export function StudyPage() {
               {t.study.practiceEarly(view.laterToday)}
             </button>
           )}
-          {undoable > 0 && <button type="button" className="btn" disabled={busy} onClick={onUndo}>{t.common.undo}</button>}
+          {steps.length > 0 && <button type="button" className="btn" disabled={busy} onClick={onUndo}>{t.common.undo}</button>}
         </div>
       </div>
     );
@@ -158,6 +169,10 @@ export function StudyPage() {
 
   const sense = vocab.senseById.get(current.senseId)!;
   const lexeme = vocab.lexemeById.get(sense.lexemeId)!;
+  // 揭晓前放在固定的底栏里，方便连续略过认识的词；揭晓后底栏是评分，移到操作行。
+  const knownButton = current.isNew && (
+    <button type="button" className="btn" disabled={busy} title={t.study.knownTitle} onClick={onKnown}>{t.study.known}</button>
+  );
 
   return (
     <div ref={pageRef} className={styles.page}>
@@ -173,13 +188,14 @@ export function StudyPage() {
       )}
 
       <div className="row">
-        <button type="button" className="btn" disabled={busy || undoable === 0} onClick={onUndo}>{t.common.undo}</button>
+        <button type="button" className="btn" disabled={busy || steps.length === 0} onClick={onUndo}>{t.common.undo}</button>
         <button type="button" className="btn" disabled={busy} onClick={onSkip}>{t.study.skip}</button>
         <button type="button" className="btn" disabled={busy} onClick={onSuspend}>{t.study.suspend}</button>
         <Link to={`/word/${sense.id}`} className={`btn ${styles.detail}`}>{t.study.details}</Link>
+        {view.revealed && knownButton}
       </div>
 
-      <RatingBar revealed={view.revealed} easyButton={settings.easyButton} busy={busy}
+      <RatingBar revealed={view.revealed} easyButton={settings.easyButton} busy={busy} beforeReveal={knownButton}
         onReveal={reveal} onRate={onRate} />
     </div>
   );

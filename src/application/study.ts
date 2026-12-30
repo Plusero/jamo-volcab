@@ -84,6 +84,12 @@ export async function undoLast(db: AppDb): Promise<string> {
   });
 }
 
+/** 把没学过的词标为「已掌握」：以后不再出现，不写日志，所以也不占新词额度。用 setSuspended(false) 可以放回新词队列。 */
+export async function markKnown(db: AppDb, senseId: string, nowMs: number): Promise<void> {
+  const scheduler = await getScheduler();
+  await db.cards.add({ senseId, fsrs: scheduler.newState(nowMs), dueAtMs: nowMs, suspended: true, known: true });
+}
+
 /** 暂停/恢复。没学过的词也可以暂停；恢复一张从未复习过的卡等于删掉它，让它重新回到新词队列。 */
 export async function setSuspended(db: AppDb, senseId: string, suspended: boolean, nowMs: number): Promise<void> {
   const scheduler = await getScheduler();

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useApp } from '../../app/AppContext';
 import type { Rating } from '../../domain/types';
 import { safeStorage } from './display';
@@ -17,12 +17,14 @@ type Props = {
   revealed: boolean;
   easyButton: boolean;
   busy: boolean;
+  /** 揭晓前放在「显示答案」旁边的按钮 */
+  beforeReveal?: ReactNode;
   onReveal(): void;
   onRate(rating: Rating): void;
 };
 
 /** 固定在标签栏上方：揭晓前是「显示答案」，揭晓后是评分按钮。 */
-export function RatingBar({ revealed, easyButton, busy, onReveal, onRate }: Props) {
+export function RatingBar({ revealed, easyButton, busy, beforeReveal, onReveal, onRate }: Props) {
   const { t } = useApp();
   const [guideSeen, setGuideSeen] = useState(() => safeStorage.get(GUIDE_KEY) !== null);
   const firstRating = useRef<HTMLButtonElement>(null);
@@ -35,7 +37,8 @@ export function RatingBar({ revealed, easyButton, busy, onReveal, onRate }: Prop
 
   if (!revealed) {
     return (
-      <div className={styles.bar}>
+      <div className={`${styles.bar} ${styles.revealBar}`}>
+        {beforeReveal}
         <button type="button" className="btn primary" aria-keyshortcuts="Space" onClick={onReveal}>
           {t.study.showAnswer}<kbd className={styles.shortcut} aria-hidden="true">{t.study.spaceKey}</kbd>
         </button>

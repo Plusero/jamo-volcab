@@ -10,11 +10,12 @@ import styles from './LibraryPage.module.css';
 import { useAsync } from '../../app/useAsync';
 
 const PAGE_SIZE = 50;
-type StateFilter = 'all' | 'new' | 'learning' | 'suspended';
-const STATE_OPTIONS: StateFilter[] = ['all', 'new', 'learning', 'suspended'];
+type StateFilter = 'all' | 'new' | 'learning' | 'known' | 'suspended';
+const STATE_OPTIONS: StateFilter[] = ['all', 'new', 'learning', 'known', 'suspended'];
 
 function stateOf(card: Card | undefined): Exclude<StateFilter, 'all'> {
   if (!card) return 'new';
+  if (card.known) return 'known';
   return card.suspended ? 'suspended' : 'learning';
 }
 
@@ -29,6 +30,8 @@ export function LibraryPage() {
 
   const loadCards = useCallback(async () => new Map((await db.cards.toArray()).map((c) => [c.senseId, c])), [db]);
   const [cards] = useAsync(loadCards);
+
+  const started = useMemo(() => cards && [...cards.values()].filter((c) => !c.known).length, [cards]);
 
   const { posList, topicList } = useMemo(() => {
     const posSet = new Set<string>();
@@ -59,7 +62,7 @@ export function LibraryPage() {
     <div>
       <div className={styles.header}>
         <h1>{t.library.title}</h1>
-        <div className="muted">{t.library.summary(vocab.senseOrder.length, cards ? cards.size : '…')}</div>
+        <div className="muted">{t.library.summary(vocab.senseOrder.length, started ?? '…')}</div>
       </div>
 
       <search className={styles.filters} aria-label={t.library.filters}>

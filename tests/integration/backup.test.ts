@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { exportBackup, parseBackup, restoreBackup } from '../../src/application/backup';
 import { updateNote } from '../../src/application/notes';
 import { saveSettings } from '../../src/application/settings';
-import { getToday, rate } from '../../src/application/study';
+import { getToday, markKnown, rate } from '../../src/application/study';
 import { getScheduler } from '../../src/domain/scheduler';
 import type { AppDb } from '../../src/data/db';
 import { DAY, newDb, SENSES, T0 } from './helpers';
@@ -30,6 +30,7 @@ describe('备份', () => {
   it('导出后导入空库，数据一致，下一次调度结果相同', async () => {
     const a = await seeded();
     await saveSettings(a, { speechVoiceURI: 'ellen', speechMode: 'system' });
+    await markKnown(a, 's-2', T0);
     const { json, fileName } = await exportBackup(a, T0);
     expect(fileName).toMatch(/^dutch-vocab-backup-\d{8}T\d{6}Z\.json$/);
 
@@ -38,6 +39,7 @@ describe('备份', () => {
     expect(await dump(b)).toEqual(await dump(a));
     expect((await b.settings.get('main'))?.speechVoiceURI).toBe('ellen');
     expect((await b.settings.get('main'))?.speechMode).toBe('system');
+    expect((await b.cards.get('s-2'))?.known).toBe(true);
 
     const s = await getScheduler();
     const [ca, cb] = [(await a.cards.get('s-0'))!, (await b.cards.get('s-0'))!];

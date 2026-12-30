@@ -23,7 +23,7 @@ export function LearningPanel({ senseId }: { senseId: string }) {
     <section className="card">
       <h2>{t.detail.learning}</h2>
       <div>
-        {card
+        {card?.known ? t.detail.known : card
           ? <>{t.detail.nextReview(formatDateTime(card.dueAtMs, t.locale))}{card.suspended && t.detail.suspended}</>
           : t.detail.notStarted}
       </div>
@@ -33,7 +33,7 @@ export function LearningPanel({ senseId }: { senseId: string }) {
           className="btn"
           onClick={async () => { await setSuspended(db, senseId, !card?.suspended, Date.now()); reload(); }}
         >
-          {card?.suspended ? t.detail.resume : t.detail.suspend}
+          {card?.known ? t.detail.learnAnyway : card?.suspended ? t.detail.resume : t.detail.suspend}
         </button>
         <button
           className="btn"

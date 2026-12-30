@@ -19,6 +19,8 @@ export const Card = z.object({
   fsrs: FsrsState,
   dueAtMs: z.number(),
   suspended: z.boolean(),
+  /** 用户标为「已掌握」的新词；同时 suspended = true，所以不会进入队列。 */
+  known: z.literal(true).optional(),
 });
 export type Card = z.infer<typeof Card>;
 

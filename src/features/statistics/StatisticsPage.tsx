@@ -40,6 +40,7 @@ export function StatisticsPage() {
   const maxReviews = Math.max(1, ...history.map((d) => d.reviews));
 
   const active = cards.filter((c) => !c.suspended);
+  const known = cards.filter((c) => c.known).length;
   const forecast = Array.from({ length: FORECAST_DAYS }, (_, i) => ({ key: addDaysToKey(today, i), count: 0 }));
   for (const c of active) {
     // 今天及更早（过期）计入今天；超出预测范围的忽略
@@ -54,7 +55,8 @@ export function StatisticsPage() {
       <h1>{t.stats.title}</h1>
       <section className={`card ${styles.totals}`}>
         <div><div className={styles.num}>{active.length}</div><div className="muted">{t.stats.learning}</div></div>
-        <div><div className={styles.num}>{cards.length - active.length}</div><div className="muted">{t.stats.suspended}</div></div>
+        <div><div className={styles.num}>{known}</div><div className="muted">{t.stats.known}</div></div>
+        <div><div className={styles.num}>{cards.length - active.length - known}</div><div className="muted">{t.stats.suspended}</div></div>
         <div><div className={styles.num}>{logs.length}</div><div className="muted">{t.stats.totalReviews}</div></div>
       </section>
 

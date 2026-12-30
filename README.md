@@ -29,7 +29,8 @@ On your first visit, the app chooses English or Chinese based on your browser pr
 
 Cards marked **Forgot** come back soon, from about a minute for a new word to as long as a day for a word you already know. **Today** counts those due later the same day under “more later today”.
 
-- **Undo** reverses your last rating.
+- **I already know this** appears on new words. The word won’t come up again, and it doesn’t use your daily new-word allowance. To study it after all, open the word from **Words** and select **Learn it anyway**.
+- **Undo** reverses your last rating or your last **I already know this**.
 - **Skip** sets the card aside for this round without changing its schedule.
 - **Suspend** takes the card out of circulation until you resume it in the word details.
 - **Details** shows meanings, word forms and examples. You can also add notes or star a card.

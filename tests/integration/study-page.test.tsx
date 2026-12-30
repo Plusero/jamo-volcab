@@ -329,3 +329,34 @@ it('英文界面显示英文按钮、英文释义和例句译文，查词链接�
   expect(screen.queryByRole('link', { name: 'Ask 豆包' })).not.toBeInTheDocument();
   localStorage.removeItem('ratingGuideSeen');
 });
+
+it('新词可标为已掌握并直接换下一个词，撤销先还原它，再还原更早的评分', async () => {
+  render(<MemoryRouter><StudyPage /></MemoryRouter>);
+  await screen.findByRole('heading', { name: 'huilen' });
+  fireEvent.click(screen.getByRole('button', { name: /显示答案/ }));
+  fireEvent.click(screen.getByRole('button', { name: /认识/ }));
+  await screen.findByRole('heading', { name: 'stem' });
+
+  fireEvent.click(screen.getByRole('button', { name: '已掌握' }));
+  await screen.findByRole('heading', { name: 'stil' });
+  expect(await db.cards.get('stem-1')).toMatchObject({ known: true, suspended: true });
+  expect(await db.reviewLogs.count()).toBe(1);
+
+  await waitFor(() => expect(screen.getByRole('button', { name: '撤销' })).toBeEnabled());
+  fireEvent.click(screen.getByRole('button', { name: '撤销' }));
+  await screen.findByRole('heading', { name: 'stem' });
+  expect(await db.cards.get('stem-1')).toBeUndefined();
+  expect(await db.reviewLogs.count()).toBe(1);
+
+  await waitFor(() => expect(screen.getByRole('button', { name: '撤销' })).toBeEnabled());
+  fireEvent.click(screen.getByRole('button', { name: '撤销' }));
+  await screen.findByRole('heading', { name: 'huilen' });
+  expect(await db.cards.count()).toBe(0);
+});
+
+it('复习旧词时不显示「已掌握」', async () => {
+  await rate(db, 'huilen-1', 'Good', T0 - 30 * DAY);
+  render(<MemoryRouter><StudyPage /></MemoryRouter>);
+  await screen.findByRole('heading', { name: 'huilen' });
+  expect(screen.queryByRole('button', { name: '已掌握' })).toBeNull();
+});

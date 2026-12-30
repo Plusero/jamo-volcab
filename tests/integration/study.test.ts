@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getToday, rate, setSuspended, undoLast } from '../../src/application/study';
+import { getToday, markKnown, rate, setSuspended, undoLast } from '../../src/application/study';
 import { saveSettings } from '../../src/application/settings';
 import { DAY, MIN, newDb, SENSES, T0 } from './helpers';
 
@@ -112,5 +112,19 @@ describe('学习流程', () => {
     expect(await db.cards.get('s-1')).toBeUndefined();
     await setSuspended(db, 's-0', false, T0);
     expect((await db.cards.get('s-0'))?.suspended).toBe(false);
+  });
+
+  it('标为已掌握：不再出现、不写日志、不占新词额度，由后面的新词补上；恢复后回到新词队列', async () => {
+    const db = await newDb({ newLimit: 3 });
+    await markKnown(db, 's-0', T0);
+    const t = await getToday(db, SENSES, T0);
+    expect(t.queue.newSenseIds).toEqual(['s-1', 's-2', 's-3']);
+    expect(t.queue.due).toEqual([]);
+    expect(t.newIntroduced).toBe(0);
+    expect(await db.reviewLogs.count()).toBe(0);
+    expect((await getToday(db, SENSES, T0 + 400 * DAY)).queue.due).toEqual([]);
+
+    await setSuspended(db, 's-0', false, T0);
+    expect((await getToday(db, SENSES, T0)).queue.newSenseIds).toEqual(['s-0', 's-1', 's-2']);
   });
 });
