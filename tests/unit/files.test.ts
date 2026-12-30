@@ -24,26 +24,26 @@ describe('shareOrDownload', () => {
   it('电脑（无触屏）直接下载，不调用分享', async () => {
     const share = vi.fn();
     stubNavigator({ touch: 0, canShare: true, share });
-    await shareOrDownload('b.json', '{}');
+    expect(await shareOrDownload('b.json', '{}')).toBe(true);
     expect(share).not.toHaveBeenCalled();
     expect(click).toHaveBeenCalledOnce();
   });
 
   it('手机上分享成功就不再下载', async () => {
     stubNavigator({ touch: 5, canShare: true, share: () => Promise.resolve() });
-    await shareOrDownload('b.json', '{}');
+    expect(await shareOrDownload('b.json', '{}')).toBe(true);
     expect(click).not.toHaveBeenCalled();
   });
 
   it('分享被拒绝（NotAllowedError）时改为下载', async () => {
     stubNavigator({ touch: 5, canShare: true, share: () => Promise.reject(new DOMException('Permission denied', 'NotAllowedError')) });
-    await shareOrDownload('b.json', '{}');
+    expect(await shareOrDownload('b.json', '{}')).toBe(true);
     expect(click).toHaveBeenCalledOnce();
   });
 
-  it('用户取消分享（AbortError）不报错也不下载', async () => {
+  it('用户取消分享（AbortError）不报错也不下载，返回 false', async () => {
     stubNavigator({ touch: 5, canShare: true, share: () => Promise.reject(new DOMException('cancel', 'AbortError')) });
-    await shareOrDownload('b.json', '{}');
+    expect(await shareOrDownload('b.json', '{}')).toBe(false);
     expect(click).not.toHaveBeenCalled();
   });
 

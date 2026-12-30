@@ -14,8 +14,8 @@ export function DataSettings() {
   async function doExport() {
     const now = Date.now();
     const { fileName, json } = await exportBackup(db, now);
-    await shareOrDownload(fileName, json);
-    await updateSettings({ lastExportAtMs: now }); // 刷新界面状态；exportBackup 已写入数据库
+    // 取消分享时没有存下文件，不能算备份过，否则「今日」页会停止提醒。
+    if (await shareOrDownload(fileName, json)) await updateSettings({ lastExportAtMs: now });
   }
 
   async function doImport(file: File) {

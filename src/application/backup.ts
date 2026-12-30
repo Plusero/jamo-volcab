@@ -1,8 +1,7 @@
 import type { AppDb } from '../data/db';
 import { BackupFile } from '../domain/types';
-import { saveSettings } from './settings';
 
-/** 导出全部用户数据。词库随应用发布，不进备份。 */
+/** 导出全部用户数据。词库随应用发布，不进备份。只读：文件真正交给用户后，由界面记录 lastExportAtMs。 */
 export async function exportBackup(db: AppDb, nowMs: number): Promise<{ fileName: string; json: string }> {
   const data = await db.transaction('r', db.userTables, async () => ({
     cards: await db.cards.toArray(),
@@ -13,7 +12,6 @@ export async function exportBackup(db: AppDb, nowMs: number): Promise<{ fileName
   }));
   const createdAt = new Date(nowMs).toISOString();
   const file: BackupFile = { format: 'dutch-vocab-backup', formatVersion: 1, createdAt, data };
-  await saveSettings(db, { lastExportAtMs: nowMs });
   return {
     fileName: `dutch-vocab-backup-${createdAt.replace(/[-:]|\.\d+/g, '')}.json`,
     json: `${JSON.stringify(file, null, 2)}\n`,

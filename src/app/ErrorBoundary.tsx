@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react';
+import { saveSettings } from '../application/settings';
 import { downloadFile } from '../platform/files';
 import { MESSAGES } from '../i18n/messages';
 import { pageLanguage } from '../platform/theme';
@@ -30,8 +31,10 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: u
 
   exportNow = async () => {
     const { exportBackup } = await import('../application/backup');
-    const { fileName, json } = await exportBackup(db, Date.now());
+    const now = Date.now();
+    const { fileName, json } = await exportBackup(db, now);
     downloadFile(fileName, json);
+    await saveSettings(db, { lastExportAtMs: now });
   };
 
   render() {
